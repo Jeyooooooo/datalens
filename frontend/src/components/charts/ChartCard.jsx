@@ -3,6 +3,9 @@ import { formatNumber } from '../../utils/format'
 /**
  * A titled frame around a chart, with an optional "View data table" toggle so
  * the numbers are readable without the chart (accessibility, copying values).
+ *
+ * table: either { rows, xKey, yKey, xLabel, yLabel, formatX } for a two-column
+ * table, or { rows, columns: [{ key, label, numeric? , format? }] } for more columns.
  */
 export default function ChartCard({ title, subtitle, table, children }) {
   return (
@@ -17,7 +20,11 @@ export default function ChartCard({ title, subtitle, table, children }) {
   )
 }
 
-function DataTable({ rows, xKey, yKey, xLabel, yLabel, formatX = String }) {
+function DataTable({ rows, columns, xKey, yKey, xLabel, yLabel, formatX = String }) {
+  const cols = columns ?? [
+    { key: xKey, label: xLabel, format: formatX },
+    { key: yKey, label: yLabel, numeric: true },
+  ]
   return (
     <details className="mt-2 text-xs text-muted">
       <summary className="cursor-pointer select-none hover:text-ink">
@@ -27,15 +34,24 @@ function DataTable({ rows, xKey, yKey, xLabel, yLabel, formatX = String }) {
         <table className="w-full text-left">
           <thead className="sticky top-0 bg-chip">
             <tr>
-              <th className="px-2 py-1 font-medium">{xLabel}</th>
-              <th className="px-2 py-1 text-right font-medium">{yLabel}</th>
+              {cols.map((col) => (
+                <th key={col.key} className={`px-2 py-1 font-medium ${col.numeric ? 'text-right' : ''}`}>
+                  {col.label}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
             {rows.map((row, index) => (
               <tr key={index} className="border-t border-line-soft">
-                <td className="px-2 py-1">{formatX(row[xKey])}</td>
-                <td className="px-2 py-1 text-right font-mono tabular-nums">{formatNumber(row[yKey])}</td>
+                {cols.map((col) => (
+                  <td
+                    key={col.key}
+                    className={`px-2 py-1 ${col.numeric ? 'text-right font-mono tabular-nums' : ''}`}
+                  >
+                    {col.numeric ? formatNumber(row[col.key]) : (col.format ?? String)(row[col.key])}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>

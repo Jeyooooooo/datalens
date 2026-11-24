@@ -76,23 +76,23 @@ class AnalyzeResponse(BaseModel):
     preview: list[dict[str, Any]]
 
 
+ChartType = Literal["bar", "line", "area", "scatter", "histogram", "box", "heatmap"]
+
+
 class ExploreRequest(BaseModel):
     dataset_id: str
     x: str
     y: str | None = None
     agg: Literal["sum", "mean", "median", "count"] = "count"
-    chart: Literal["bar", "line", "scatter"] = "bar"
-    limit: int = Field(default=20, ge=1, le=100)
-
-
-class ExplorePoint(BaseModel):
-    x: Any
-    y: int | float | None
+    chart: ChartType = "bar"
+    limit: int = Field(default=20, ge=1, le=100)  # groups, bins or categories to show
 
 
 class ExploreResponse(BaseModel):
-    chart: Literal["bar", "line", "scatter"]
-    data: list[ExplorePoint]
+    chart: ChartType
+    # Most charts: [{"x": ..., "y": ...}]. Box plots add min/q1/median/q3/max/count/outliers
+    # per group; heatmaps return cells as {"x", "y", "value"}. See services/explore.py.
+    data: list[dict[str, Any]]
 
 
 class DatasetRequest(BaseModel):

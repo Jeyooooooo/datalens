@@ -229,3 +229,17 @@ def test_rows_limits(client):
 
 def test_rows_expired_dataset_returns_404(client):
     assert client.post("/api/rows", json={"dataset_id": "gone", "start": 1}).status_code == 404
+
+
+def test_explore_new_chart_types(client):
+    dataset_id = client.get("/api/sample").json()["dataset_id"]
+    for request, check in [
+        ({"x": "Usage_Minutes", "chart": "histogram"}, lambda d: sum(p["y"] for p in d) == 913),
+        ({"x": "App_Category", "y": "Usage_Minutes", "chart": "box"}, lambda d: "median" in d[0]),
+        ({"x": "App_Category", "y": "Device", "chart": "heatmap"}, lambda d: len(d) == 5 * 3),
+        ({"x": "Date", "y": "Usage_Minutes", "agg": "mean", "chart": "area"}, lambda d: len(d) > 20),
+    ]:
+        response = client.post("/api/explore", json={"dataset_id": dataset_id, **request})
+        assert response.status_code == 200, response.json()
+        assert response.json()["chart"] == request["chart"]
+        assert check(response.json()["data"]), request

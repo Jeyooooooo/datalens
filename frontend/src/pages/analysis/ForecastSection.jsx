@@ -3,6 +3,7 @@ import { forecast } from '../../api/client'
 import ChartCard from '../../components/charts/ChartCard'
 import ForecastChartView from '../../components/charts/ForecastChartView'
 import ApiError from '../../components/ApiError'
+import Dropdown from '../../components/Dropdown'
 import Loader from '../../components/Loader'
 import Notice from '../../components/Notice'
 import { formatDate } from '../../utils/format'
@@ -46,16 +47,17 @@ export default function ForecastSection({ datasetId, dateColumn, numericColumns 
     <section>
       <h2 className="mb-3 font-semibold text-ink">Forecast</h2>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
-        <Select label="Column" value={valueColumn} onChange={setValueColumn}>
-          {numericColumns.map((name) => (
-            <option key={name} value={name}>{name}</option>
-          ))}
-        </Select>
-        <Select label="Measure" value={agg} onChange={setAgg}>
-          {AGG_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>{option.label}</option>
-          ))}
-        </Select>
+        <div className="sm:w-60">
+          <Dropdown
+            label="Column"
+            value={valueColumn}
+            options={numericColumns.map((name) => ({ value: name, label: name }))}
+            onChange={setValueColumn}
+          />
+        </div>
+        <div className="sm:w-60">
+          <Dropdown label="Measure" value={agg} options={AGG_OPTIONS} onChange={setAgg} />
+        </div>
       </div>
 
       {loading && !result && <Loader message="Building forecast…" />}
@@ -85,20 +87,5 @@ export default function ForecastSection({ datasetId, dateColumn, numericColumns 
         </div>
       )}
     </section>
-  )
-}
-
-function Select({ label, value, onChange, children }) {
-  return (
-    <label className="flex flex-col gap-1 text-sm sm:w-56">
-      <span className="font-medium text-ink-soft">{label}</span>
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="rounded-lg border border-line-strong bg-surface px-3 py-2 text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light"
-      >
-        {children}
-      </select>
-    </label>
   )
 }

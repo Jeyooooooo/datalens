@@ -1,9 +1,12 @@
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { allIntegers, formatTick } from '../../utils/format'
 import ChartTooltip from './ChartTooltip'
 import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, GRID, SURFACE, TICK } from './chartTheme'
 
-/** A single-series line chart with a hover crosshair and tooltip. */
+/**
+ * A single-series line chart with a hover crosshair and tooltip.
+ * variant="area" fills the space under the line (an area chart).
+ */
 export default function LineChartView({
   data,
   xKey = 'label',
@@ -13,10 +16,22 @@ export default function LineChartView({
   formatX = String,
   formatXTick = formatX, // x-axis labels; can be shorter than the tooltip text
   height = 260,
+  variant = 'line',
 }) {
+  const series = {
+    type: 'monotone',
+    dataKey: yKey,
+    stroke: ACCENT,
+    strokeWidth: 2,
+    activeDot: { r: 5, fill: ACCENT, stroke: SURFACE, strokeWidth: 2 },
+    connectNulls: true,
+    animationDuration: ANIMATION_MS,
+    isAnimationActive: ANIMATE,
+  }
+
   return (
     <ResponsiveContainer width="100%" height={height}>
-      <LineChart data={data} margin={{ top: 8, right: 16, bottom: 24, left: 8 }}>
+      <ComposedChart data={data} margin={{ top: 8, right: 16, bottom: 24, left: 8 }}>
         <CartesianGrid vertical={false} stroke={GRID} />
         <XAxis
           dataKey={xKey}
@@ -38,17 +53,12 @@ export default function LineChartView({
           cursor={{ stroke: '#a8a29e', strokeWidth: 1 }}
           content={<ChartTooltip xLabel={xLabel} yLabel={yLabel} formatX={formatX} />}
         />
-        <Line
-          type="monotone"
-          dataKey={yKey}
-          stroke={ACCENT}
-          strokeWidth={2}
-          dot={data.length <= 24 ? { r: 3, fill: ACCENT, strokeWidth: 0 } : false}
-          activeDot={{ r: 5, fill: ACCENT, stroke: SURFACE, strokeWidth: 2 }}
-          connectNulls
-          animationDuration={ANIMATION_MS} isAnimationActive={ANIMATE}
-        />
-      </LineChart>
+        {variant === 'area' ? (
+          <Area {...series} fill={ACCENT} fillOpacity={0.15} dot={false} />
+        ) : (
+          <Line {...series} dot={data.length <= 24 ? { r: 3, fill: ACCENT, strokeWidth: 0 } : false} />
+        )}
+      </ComposedChart>
     </ResponsiveContainer>
   )
 }

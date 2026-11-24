@@ -81,3 +81,78 @@ def test_scatter_is_sampled_to_max_points():
 def test_invalid_requests(sales, kwargs, message):
     with pytest.raises(ExploreError, match=message):
         chart(sales, **kwargs)
+
+
+# --- Area, histogram, box plot, heatmap ---------------------------------------
+
+
+@pytest.fixture
+def shop() -> tuple[pd.DataFrame, dict[str, str]]:
+    """40 orders: two categorical columns and two numbers."""
+    df = pd.DataFrame({
+        "Region": ["North"] * 20 + ["South"] * 15 + ["East"] * 5,
+        "Channel": (["Web", "Store"] * 20),
+        "Amount": [10.0 * (i % 10 + 1) for i in range(40)],
+        "Items": [i % 5 + 1 for i in range(40)],
+    })
+    df.loc[0, "Amount"] = 1000.0  # an outlier in North
+    types = detect_column_types(df)
+    return prepare_dataframe(df, types), types
+
+
+def test_area_works_like_line(sales):
+    assert chart(sales, "Region", "Units", "median", kind="area") == chart(
+        sales, "Region", "Units", "median", kind="line"
+    )
+
+
+def test_histogram_counts_every_row_in_bins(shop):
+    points = chart(shop, "Amount", kind="histogram", limit=5)
+    assert len(points) == 5
+    assert sum(p["y"] for p in points) == 40
+    assert points[0]["x"].startswith("10-")
+
+
+def test_box_plot_numbers(shop):
+    rows = {row["x"]: row for row in chart(shop, "Region", "Amount", kind="box")}
+    north = rows["North"]
+    assert north["count"] == 20
+    assert north["outliers"] == 1  # the 1,000 order is beyond the whiskers
+    assert north["max"] < 1000  # whiskers stop at the furthest typical value
+    assert north["min"] <= north["q1"] <= north["median"] <= north["q3"] <= north["max"]
+
+
+def test_box_plot_keeps_largest_groups_sorted_by_median(shop):
+    rows = chart(shop, "Region", "Amount", kind="box", limit=2)
+    assert {row["x"] for row in rows} == {"North", "South"}  # East (5 rows) dropped
+    medians = [row["median"] for row in rows]
+    assert medians == sorted(medians, reverse=True)
+
+
+def test_heatmap_counts_every_combination(shop):
+    cells = chart(shop, "Region", "Channel", kind="heatmap")
+    assert len(cells) == 3 * 2  # 3 regions x 2 channels, zeros included
+    assert sum(c["value"] for c in cells) == 40
+    assert cells[0] == {"x": "North", "y": "Web", "value": 10}
+
+
+def test_heatmap_limits_categories_per_axis():
+    df = pd.DataFrame({"a": [f"a{i % 30}" for i in range(600)], "b": ["x", "y"] * 300})
+    data = (df, {"a": "categorical", "b": "categorical"})
+    cells = chart(data, "a", "b", kind="heatmap", limit=50)
+    assert len({c["x"] for c in cells}) == 12
+
+
+@pytest.mark.parametrize(
+    "kwargs, message",
+    [
+        ({"x": "Region", "kind": "histogram"}, "histogram needs a numeric X"),
+        ({"x": "Amount", "y": "Items", "kind": "box"}, "categorical X"),
+        ({"x": "Region", "y": "Channel", "kind": "box"}, "numeric Y"),
+        ({"x": "Region", "y": "Amount", "kind": "heatmap"}, "categorical X and Y"),
+        ({"x": "Region", "y": "Region", "kind": "heatmap"}, "two different columns"),
+    ],
+)
+def test_invalid_new_chart_requests(shop, kwargs, message):
+    with pytest.raises(ExploreError, match=message):
+        chart(shop, **kwargs)

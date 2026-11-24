@@ -270,12 +270,12 @@ def text_stats(values: pd.Series) -> dict[str, Any]:
 # --- Per-column charts ------------------------------------------------------
 
 
-def histogram(values: pd.Series) -> list[dict[str, Any]]:
-    """Counts of values in up to 10 equal-width bins, labeled like "0-50"."""
+def histogram(values: pd.Series, max_bins: int = HISTOGRAM_MAX_BINS) -> list[dict[str, Any]]:
+    """Counts of values in up to `max_bins` equal-width bins, labeled like "0-50"."""
     values = values.dropna()
     if values.empty:
         return []
-    bins = min(HISTOGRAM_MAX_BINS, values.nunique())
+    bins = min(max_bins, values.nunique())
     counts, edges = np.histogram(values, bins=bins)
     if bins == 1:
         return [{"label": format_number(values.iloc[0]), "value": int(counts[0])}]

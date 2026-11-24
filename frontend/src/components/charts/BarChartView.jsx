@@ -86,6 +86,9 @@ export default function BarChartView({
           tick={TICK}
           tickFormatter={formatXTick}
           stroke={GRID}
+          // Skip labels that would overlap (e.g. histograms with many bins).
+          interval="preserveStartEnd"
+          minTickGap={12}
           label={{ value: xLabel, position: 'insideBottom', offset: -12, ...AXIS_LABEL }}
         />
         <YAxis
