@@ -1,5 +1,4 @@
-// TODO: replace with the project's GitHub repository URL.
-const GITHUB_URL = 'https://github.com/'
+const GITHUB_URL = 'https://github.com/Jeyooooooo/datalens'
 
 const stack = [
   ['Frontend', 'React (Vite), Tailwind CSS, React Router, Recharts, react-dropzone, PapaParse'],
