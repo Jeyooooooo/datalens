@@ -1,32 +1,88 @@
 import { Link, NavLink } from 'react-router'
 
+/* Small inline line icons (24x24, stroke = currentColor), so no icon library is needed. */
+function UploadIcon() {
+  return (
+    <>
+      <path d="M12 15V4" />
+      <path d="m7 9 5-5 5 5" />
+      <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+    </>
+  )
+}
+
+function AnalysisIcon() {
+  return (
+    <>
+      <path d="M4 20h16" />
+      <rect x="6" y="11" width="3" height="6" rx="0.5" />
+      <rect x="11" y="6" width="3" height="11" rx="0.5" />
+      <rect x="16" y="13" width="3" height="4" rx="0.5" />
+    </>
+  )
+}
+
+function AboutIcon() {
+  return (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5" />
+      <path d="M12 8h.01" />
+    </>
+  )
+}
+
 const links = [
-  { to: '/upload', label: 'Upload' },
-  { to: '/analysis', label: 'Analysis' },
-  { to: '/about', label: 'About' },
+  { to: '/upload', label: 'Upload', Icon: UploadIcon },
+  { to: '/analysis', label: 'Analysis', Icon: AnalysisIcon },
+  { to: '/about', label: 'About', Icon: AboutIcon },
 ]
 
 export default function Header() {
   return (
     // Semi-transparent with a blur, so the graph-paper background shows through.
     <header className="sticky top-0 z-20 border-b border-line bg-surface/75 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
         <Link to="/" className="flex items-center gap-2.5">
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
           <span className="text-lg font-bold tracking-tight text-ink">DataLens</span>
         </Link>
-        <nav className="flex gap-5 text-sm">
-          {links.map((link) => (
+
+        {/* Segmented "pill" nav: the active page gets a raised white tab with an accent icon. */}
+        <nav className="flex items-center gap-1 rounded-lg border border-line bg-chip/80 p-1 text-sm">
+          {links.map(({ to, label, Icon }) => (
             <NavLink
-              key={link.to}
-              to={link.to}
+              key={to}
+              to={to}
+              aria-label={label}
               className={({ isActive }) =>
-                `border-b-2 py-1 font-medium transition-colors ${
-                  isActive ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink'
+                `group flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-medium transition-all ${
+                  isActive
+                    ? 'bg-surface text-ink shadow-card ring-1 ring-line'
+                    : 'text-muted hover:bg-surface/60 hover:text-ink'
                 }`
               }
             >
-              {link.label}
+              {({ isActive }) => (
+                <>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`h-4 w-4 shrink-0 transition-colors ${
+                      isActive ? 'text-accent' : 'text-faint group-hover:text-accent'
+                    }`}
+                  >
+                    <Icon />
+                  </svg>
+                  {/* Labels hide on very small screens; the icons (with aria-labels) remain. */}
+                  <span className="hidden min-[400px]:inline">{label}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
