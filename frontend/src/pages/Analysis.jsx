@@ -76,7 +76,8 @@ export default function Analysis() {
       </div>
 
       <div role="tabpanel" className="py-6">
-        <active.Component analysis={analysis} openTab={openTab} />
+        {/* key: re-analyzing gives a new dataset ID, which reloads the tab from scratch. */}
+        <active.Component key={analysis.dataset_id} analysis={analysis} openTab={openTab} />
       </div>
     </div>
   )

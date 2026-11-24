@@ -5,6 +5,8 @@ import ErrorMessage from '../components/ErrorMessage'
 import { AnalysisLoader } from '../components/Loader'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
 
+const SAMPLE_SOURCE = { kind: 'sample' }
+
 const steps = [
   { title: 'Upload a CSV', text: 'Drag in any CSV file up to 5 MB. Nothing is stored permanently.' },
   { title: 'Get an instant profile', text: 'See every column’s type, missing values, statistics and a chart.' },
@@ -43,7 +45,7 @@ export default function Landing() {
               </Link>
               <button
                 type="button"
-                onClick={() => run(analyzeSample)}
+                onClick={() => run(analyzeSample, SAMPLE_SOURCE)}
                 className="rounded-lg border border-stone-300 bg-white px-6 py-3 font-medium text-stone-800 hover:border-accent hover:text-accent-dark"
               >
                 Try sample data
@@ -53,7 +55,7 @@ export default function Landing() {
         </div>
         {error && (
           <div className="mx-auto mt-6 max-w-lg text-left">
-            <ErrorMessage message={error} actionLabel="Try again" onAction={() => run(analyzeSample)} />
+            <ErrorMessage message={error} actionLabel="Try again" onAction={() => run(analyzeSample, SAMPLE_SOURCE)} />
           </div>
         )}
       </section>

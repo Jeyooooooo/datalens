@@ -99,6 +99,19 @@ class DatasetRequest(BaseModel):
     dataset_id: str
 
 
+class RowsRequest(BaseModel):
+    dataset_id: str
+    start: int = Field(ge=1)  # 1-based row number
+    count: int = Field(default=10, ge=1, le=100)
+
+
+class RowsResponse(BaseModel):
+    start: int
+    end: int
+    total_rows: int
+    rows: list[dict[str, Any]]
+
+
 class AnomalyReason(BaseModel):
     column: str
     value: float

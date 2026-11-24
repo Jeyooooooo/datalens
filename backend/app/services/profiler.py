@@ -179,6 +179,24 @@ def build_preview(df: pd.DataFrame, n_rows: int = PREVIEW_ROWS) -> list[dict[str
     return to_json_safe(records)
 
 
+def rows_slice(df: pd.DataFrame, start: int, count: int) -> dict[str, Any]:
+    """`count` rows starting at row number `start` (1-based, like a spreadsheet).
+
+    The range is cut off at the end of the data. Raises ValueError if `start`
+    is past the last row.
+    """
+    total = len(df)
+    if start > total:
+        raise ValueError(f"This dataset has only {total:,} rows.")
+    rows = df.iloc[start - 1 : start - 1 + count]
+    return {
+        "start": start,
+        "end": start + len(rows) - 1,
+        "total_rows": total,
+        "rows": to_json_safe(rows.to_dict(orient="records")),
+    }
+
+
 # --- Per-column stats -------------------------------------------------------
 
 

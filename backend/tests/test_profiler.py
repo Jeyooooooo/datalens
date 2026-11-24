@@ -18,6 +18,7 @@ from app.services.profiler import (
     prepare_dataframe,
     profile_column,
     profile_columns,
+    rows_slice,
     time_frequency,
 )
 from app.services.serialize import to_json_safe
@@ -253,3 +254,24 @@ def test_histogram_of_a_single_value():
 )
 def test_time_frequency(range_days, unit):
     assert time_frequency(range_days)[1] == unit
+
+
+# --- Row ranges -------------------------------------------------------------
+
+
+def test_rows_slice_custom_range():
+    df = pd.DataFrame({"n": range(1, 26)})
+    result = rows_slice(df, start=5, count=3)
+    assert result == {"start": 5, "end": 7, "total_rows": 25, "rows": [{"n": 5}, {"n": 6}, {"n": 7}]}
+
+
+def test_rows_slice_is_cut_off_at_the_end():
+    df = pd.DataFrame({"n": range(1, 26)})
+    result = rows_slice(df, start=20, count=10)
+    assert (result["start"], result["end"]) == (20, 25)
+    assert len(result["rows"]) == 6
+
+
+def test_rows_slice_past_the_end():
+    with pytest.raises(ValueError, match="only 25 rows"):
+        rows_slice(pd.DataFrame({"n": range(25)}), start=26, count=10)

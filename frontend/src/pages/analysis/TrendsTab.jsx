@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { explore } from '../../api/client'
 import ChartCard from '../../components/charts/ChartCard'
 import LineChartView from '../../components/charts/LineChartView'
-import ErrorMessage from '../../components/ErrorMessage'
+import ApiError from '../../components/ApiError'
 import InsightList from '../../components/InsightList'
 import Loader from '../../components/Loader'
 import { formatDate } from '../../utils/format'
@@ -66,7 +66,7 @@ export default function TrendsTab({ analysis }) {
           ))}
         </div>
         {loading && <Loader message="Loading trend charts…" />}
-        {error && <div className="mt-4"><ErrorMessage message={error} /></div>}
+        {error && <div className="mt-4"><ApiError error={error} /></div>}
       </section>
     </div>
   )
@@ -93,7 +93,7 @@ function useAveragesOverTime(datasetId, dateColumn, numericNames) {
       ),
     )
       .then((series) => !cancelled && setState({ series, loading: false, error: null }))
-      .catch((err) => !cancelled && setState({ series: [], loading: false, error: err.message }))
+      .catch((err) => !cancelled && setState({ series: [], loading: false, error: err }))
 
     return () => {
       cancelled = true

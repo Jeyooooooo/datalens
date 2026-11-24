@@ -17,12 +17,13 @@ from app.config import get_settings
 
 @dataclass
 class StoredDataset:
-    """A dataset kept in memory (with typed columns), plus when it expires."""
+    """A dataset kept in memory, plus when it expires."""
 
-    df: pd.DataFrame
+    df: pd.DataFrame  # typed copy (numbers and dates converted), used for analysis
     filename: str
     column_types: dict[str, str]
     expires_at: float
+    raw: pd.DataFrame  # the rows exactly as read from the file, used for previews
 
 
 class DatasetStore:
@@ -36,11 +37,18 @@ class DatasetStore:
         self._datasets: dict[str, StoredDataset] = {}
         self._lock = threading.Lock()  # requests can run on multiple threads
 
-    def add(self, df: pd.DataFrame, filename: str, column_types: dict[str, str]) -> str:
-        """Store a dataset and return its new ID."""
+    def add(
+        self,
+        df: pd.DataFrame,
+        filename: str,
+        column_types: dict[str, str],
+        raw: pd.DataFrame | None = None,
+    ) -> str:
+        """Store a dataset and return its new ID. `raw` defaults to `df`."""
         dataset_id = str(uuid.uuid4())
         expires_at = self._clock() + self._ttl_seconds
-        dataset = StoredDataset(df, filename, column_types, expires_at)
+        original = raw if raw is not None else df
+        dataset = StoredDataset(df, filename, column_types, expires_at, original)
         with self._lock:
             self._datasets[dataset_id] = dataset
         return dataset_id

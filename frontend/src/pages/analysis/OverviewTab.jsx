@@ -1,13 +1,13 @@
-import DataPreview from '../../components/DataPreview'
 import InsightList from '../../components/InsightList'
 import StatCard from '../../components/StatCard'
 import TypeBadge from '../../components/TypeBadge'
 import { formatNumber, formatPct } from '../../utils/format'
+import PreviewSection from './PreviewSection'
 
 const TYPE_ORDER = ['numeric', 'categorical', 'datetime', 'boolean', 'text']
 
 export default function OverviewTab({ analysis, openTab }) {
-  const { overview, columns, insights, preview } = analysis
+  const { overview, columns, insights } = analysis
 
   return (
     <div className="flex flex-col gap-8">
@@ -64,10 +64,7 @@ export default function OverviewTab({ analysis, openTab }) {
         </div>
       </section>
 
-      <section>
-        <h2 className="mb-3 font-semibold text-stone-900">First {preview.length} rows</h2>
-        <DataPreview rows={preview} columns={columns.map((column) => column.name)} />
-      </section>
+      <PreviewSection analysis={analysis} />
     </div>
   )
 }

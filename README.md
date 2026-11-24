@@ -100,6 +100,7 @@ pytest
 | POST | `/api/analyze` | Upload a CSV (form field `file`) and get the full analysis |
 | GET | `/api/sample` | The same analysis, run on the built-in sample dataset |
 | POST | `/api/explore` | Chart data for chosen columns, aggregation and chart type |
+| POST | `/api/rows` | A range of rows (up to 100) as they appear in the file, for the preview |
 | POST | `/api/anomalies` | Unusual rows found by an Isolation Forest |
 | POST | `/api/forecast` | Linear-trend forecast for a numeric column over time |
 

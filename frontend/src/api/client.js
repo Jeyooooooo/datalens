@@ -76,3 +76,8 @@ function postJson(path, body) {
     body: JSON.stringify(body),
   })
 }
+
+/** Rows `start` to `start + count - 1` (1-based) of a stored dataset, as in the file. */
+export function getRows(datasetId, start, count = 10) {
+  return postJson('/api/rows', { dataset_id: datasetId, start, count })
+}

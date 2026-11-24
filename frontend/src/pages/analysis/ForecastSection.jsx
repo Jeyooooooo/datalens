@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { forecast } from '../../api/client'
 import ChartCard from '../../components/charts/ChartCard'
 import ForecastChartView from '../../components/charts/ForecastChartView'
-import ErrorMessage from '../../components/ErrorMessage'
+import ApiError from '../../components/ApiError'
 import Loader from '../../components/Loader'
 import Notice from '../../components/Notice'
 import { formatDate } from '../../utils/format'
@@ -29,8 +29,9 @@ export default function ForecastSection({ datasetId, dateColumn, numericColumns 
       .catch((err) => {
         if (cancelled) return
         // A 400 means this data can't be forecast (e.g. too few periods): a note, not an error.
-        const field = err.status === 400 ? 'notice' : 'error'
-        setState({ key, result: null, error: null, notice: null, [field]: err.message })
+        // Other errors keep the Error object, so a 404 (dataset gone) can offer to re-analyze.
+        const isNotice = err.status === 400
+        setState({ key, result: null, error: isNotice ? null : err, notice: isNotice ? err.message : null })
       })
     return () => {
       cancelled = true
@@ -58,7 +59,7 @@ export default function ForecastSection({ datasetId, dateColumn, numericColumns 
       </div>
 
       {loading && !result && <Loader message="Building forecast…" />}
-      {error && <ErrorMessage message={error} />}
+      {error && <ApiError error={error} />}
       {notice && <Notice>{notice}</Notice>}
       {result && !error && !notice && (
         <div className={loading ? 'opacity-60 transition-opacity' : ''}>

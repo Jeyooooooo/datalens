@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { detectAnomalies } from '../../api/client'
-import ErrorMessage from '../../components/ErrorMessage'
+import ApiError from '../../components/ApiError'
 import Loader from '../../components/Loader'
 import Notice from '../../components/Notice'
 import { formatNumber } from '../../utils/format'
@@ -16,8 +16,9 @@ export default function AnomaliesTab({ analysis }) {
       .catch((err) => {
         if (cancelled) return
         // A 400 means the data isn't suitable (e.g. too few rows): a note, not an error.
-        const key = err.status === 400 ? 'notice' : 'error'
-        setState({ result: null, loading: false, error: null, notice: null, [key]: err.message })
+        // Other errors keep the Error object, so a 404 (dataset gone) can offer to re-analyze.
+        const isNotice = err.status === 400
+        setState({ result: null, loading: false, error: isNotice ? null : err, notice: isNotice ? err.message : null })
       })
     return () => {
       cancelled = true
@@ -26,7 +27,7 @@ export default function AnomaliesTab({ analysis }) {
 
   const { result, loading, error, notice } = state
   if (loading) return <Loader message="Looking for unusual rows…" />
-  if (error) return <ErrorMessage message={error} />
+  if (error) return <ApiError error={error} />
   if (notice) return <Notice>{notice}</Notice>
 
   return (

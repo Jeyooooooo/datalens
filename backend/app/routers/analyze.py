@@ -15,6 +15,8 @@ from app.schemas import (
     ForecastRequest,
     ForecastResponse,
     HealthResponse,
+    RowsRequest,
+    RowsResponse,
 )
 from app.services.anomalies import AnomalyError, detect_anomalies
 from app.services.cleaning import suggest_cleaning
@@ -28,6 +30,7 @@ from app.services.profiler import (
     detect_column_types,
     prepare_dataframe,
     profile_columns,
+    rows_slice,
 )
 from app.services.store import DatasetStore, StoredDataset, get_store
 
@@ -40,7 +43,7 @@ def run_analysis(df: pd.DataFrame, filename: str, store: DatasetStore) -> Analyz
     """Profile a loaded dataset, generate insights, and store it for /api/explore."""
     column_types = detect_column_types(df)
     typed = prepare_dataframe(df, column_types)
-    dataset_id = store.add(typed, filename, column_types)
+    dataset_id = store.add(typed, filename, column_types, raw=df)
 
     return AnalyzeResponse(
         dataset_id=dataset_id,
@@ -115,6 +118,17 @@ def explore(
     except ExploreError as error:
         raise HTTPException(status_code=400, detail=str(error)) from None
     return ExploreResponse(chart=request.chart, data=data)
+
+
+@router.post("/rows", response_model=RowsResponse)
+def rows(request: RowsRequest, store: DatasetStore = Depends(get_store)) -> RowsResponse:
+    """A range of rows from a stored dataset, as they appear in the file."""
+    dataset = get_dataset_or_404(store, request.dataset_id)
+    try:
+        result = rows_slice(dataset.raw, request.start, request.count)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from None
+    return RowsResponse(**result)
 
 
 @router.post("/anomalies", response_model=AnomalyResponse)

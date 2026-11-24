@@ -4,7 +4,7 @@ import BarChartView from '../../components/charts/BarChartView'
 import ChartCard from '../../components/charts/ChartCard'
 import LineChartView from '../../components/charts/LineChartView'
 import ScatterChartView from '../../components/charts/ScatterChartView'
-import ErrorMessage from '../../components/ErrorMessage'
+import ApiError from '../../components/ApiError'
 import Loader from '../../components/Loader'
 import { formatDate, formatNumber } from '../../utils/format'
 
@@ -75,7 +75,7 @@ export default function ExploreTab({ analysis }) {
       })
       setResult({ ...response, settings })
     } catch (err) {
-      setError(err.message)
+      setError(err)
       setResult(null)
     } finally {
       setLoading(false)
@@ -122,7 +122,7 @@ export default function ExploreTab({ analysis }) {
       </form>
 
       {loading && <Loader message="Building chart…" />}
-      <ErrorMessage message={error} />
+      <ApiError error={error} />
       {!loading && result && <ExploreChart result={result} typeOf={typeOf} />}
       {!loading && !result && !error && (
         <p className="text-sm text-stone-500">Pick your columns and press “Build chart”.</p>

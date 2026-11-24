@@ -6,7 +6,8 @@ import { useDataset } from '../context/DatasetContext'
 /**
  * Runs an analysis request with the two-step loading state:
  * "Waking up the server…" (the free host may be asleep), then "Analyzing your data…".
- * On success, saves the result and opens the Analysis page.
+ * On success, saves the result (and its source, so it can be re-run) and opens
+ * the Analysis page.
  *
  * status is one of: 'idle' | 'waking' | 'analyzing' | 'error'
  */
@@ -16,7 +17,7 @@ export function useRunAnalysis() {
   const { setAnalysis } = useDataset()
   const navigate = useNavigate()
 
-  async function run(requestAnalysis) {
+  async function run(requestAnalysis, source = null) {
     setError(null)
     setStatus('waking')
     try {
@@ -24,7 +25,7 @@ export function useRunAnalysis() {
       await checkHealth().catch(() => {})
       setStatus('analyzing')
       const result = await requestAnalysis()
-      setAnalysis(result)
+      setAnalysis(result, source)
       navigate('/analysis')
     } catch (err) {
       setError(err.message)
