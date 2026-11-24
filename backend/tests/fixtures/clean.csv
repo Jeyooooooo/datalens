@@ -1,0 +1,7 @@
+product,category,price,quantity,in_stock
+Laptop,Electronics,999.99,5,true
+Headphones,Electronics,59.50,40,true
+Desk Chair,Furniture,149.00,12,false
+Notebook,Stationery,2.25,300,true
+Monitor,Electronics,229.99,18,false
+Bookshelf,Furniture,89.90,7,true

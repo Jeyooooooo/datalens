@@ -1,0 +1,13 @@
+# Environment files (may contain secrets)
+.env
+.env.*
+!.env.example
+
+# Editor and tool settings
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db

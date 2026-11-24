@@ -1,0 +1,11 @@
+Region,Sales,Ad_Spend,Returns,Notes,Country
+North,120,12,9,ok,PH
+North,135,14,8,,PH
+North,150,15,7,,PH
+South,160,16,7,,PH
+North,170,18,6,late delivery,PH
+North,180,19,5,,PH
+North,195,20,5,,PH
+East,210,22,4,,PH
+North,220,23,3,,PH
+West,240,25,2,damaged box,PH

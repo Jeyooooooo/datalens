@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* One accent color for the whole app (also used for chart marks). */
+@theme {
+  --color-accent: #2a78d6;
+  --color-accent-dark: #1f5fae;
+  --color-accent-light: #eaf2fc;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+}

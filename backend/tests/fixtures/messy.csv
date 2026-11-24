@@ -1,0 +1,11 @@
+id,name,age,city,signup_date,score,active
+1,Alice,34,Manila,2024-01-05,88.5,yes
+2,Bob,,Cebu,01/07/2024,,no
+3,Carla,29,,Feb 11 2024,92,yes
+3,Carla,29,,Feb 11 2024,92,yes
+4,Dan,unknown,Davao,2024-02-20,75,no
+5,,41,Manila,2024-03-02,81,yes
+6,Eve,38,Cebu,,67.5,
+6,Eve,38,Cebu,,67.5,
+7,Finn,45,Manila,2024-03-20,90,no
+8,Gia,27,Davao,2024-04-01,,yes

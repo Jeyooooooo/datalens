@@ -1,0 +1,15 @@
+# Web framework and servers
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+gunicorn==27.0.1          # production server on Azure (Linux only)
+python-multipart==0.0.34  # needed for file uploads
+pydantic==2.14.4
+
+# Data analysis
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+
+# Testing
+pytest==9.2.0
+httpx==0.28.1             # required by FastAPI's TestClient
