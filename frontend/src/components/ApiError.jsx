@@ -15,7 +15,7 @@ export default function ApiError({ error }) {
 function DatasetExpired() {
   const { canReanalyze, reanalyze, running, error, isSample, filename } = useReanalyze()
   const buttonClass =
-    'mt-3 inline-block rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-dark disabled:cursor-wait disabled:opacity-60'
+    'mt-3 inline-block rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-accent disabled:cursor-wait disabled:opacity-60'
 
   return (
     <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">

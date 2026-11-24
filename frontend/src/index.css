@@ -1,12 +1,58 @@
 @import "tailwindcss";
 
-/* One accent color for the whole app (also used for chart marks). */
+/*
+ * DataLens theme: a light "data lab notebook" look.
+ * All colors live here as named tokens (text-ink, bg-surface, border-line...),
+ * so the palette can be changed in one place.
+ */
 @theme {
-  --color-accent: #2a78d6;
-  --color-accent-dark: #1f5fae;
-  --color-accent-light: #eaf2fc;
+  /* Fonts (loaded in index.html): Space Grotesk for text, IBM Plex Mono for numbers. */
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Ink: text and primary buttons */
+  --color-ink: #0f1f2e;
+  --color-ink-soft: #2f4254;
+  --color-muted: #5b6b7a;
+  --color-faint: #8a97a3;
+
+  /* Surfaces and lines */
+  --color-canvas: #f3f6f8;
+  --color-surface: #ffffff;
+  --color-chip: #edf1f4;
+  --color-line-soft: #e6ebef;
+  --color-line: #d6dde4;
+  --color-line-strong: #b9c3cc;
+
+  /* The one accent color (also the chart color; validated for contrast and color-blindness) */
+  --color-accent: #0f8a73;
+  --color-accent-dark: #0a6656; /* for small text on light backgrounds */
+  --color-accent-light: #e2f3ef;
+
+  /* A small, hard offset shadow gives cards some depth without blur */
+  --shadow-card: 3px 3px 0 0 rgb(15 31 46 / 0.06);
 }
 
 body {
-  @apply bg-stone-50 text-stone-900 antialiased;
+  @apply text-ink antialiased;
+  background-color: var(--color-canvas);
+  /* Graph-paper grid plus two soft color glows. Pure CSS, no images to load. */
+  background-image:
+    radial-gradient(55rem 28rem at 88% -8%, rgb(15 138 115 / 0.11), transparent 65%),
+    radial-gradient(45rem 24rem at -8% 6%, rgb(56 97 140 / 0.08), transparent 65%),
+    linear-gradient(rgb(15 31 46 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 31 46 / 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px, 28px 28px;
+  background-attachment: fixed;
+}
+
+@layer components {
+  /* The standard white panel used for cards, tables and forms. */
+  .card {
+    @apply rounded-lg border border-line bg-surface shadow-card;
+  }
+  /* Small uppercase monospace label, e.g. section eyebrows and badges. */
+  .label-mono {
+    @apply font-mono text-[11px] font-medium uppercase tracking-wider;
+  }
 }

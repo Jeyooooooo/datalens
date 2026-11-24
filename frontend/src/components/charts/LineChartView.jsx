@@ -11,6 +11,7 @@ export default function LineChartView({
   xLabel,
   yLabel,
   formatX = String,
+  formatXTick = formatX, // x-axis labels; can be shorter than the tooltip text
   height = 260,
 }) {
   return (
@@ -20,7 +21,7 @@ export default function LineChartView({
         <XAxis
           dataKey={xKey}
           tick={TICK}
-          tickFormatter={formatX}
+          tickFormatter={formatXTick}
           stroke={GRID}
           minTickGap={24}
           label={{ value: xLabel, position: 'insideBottom', offset: -12, ...AXIS_LABEL }}

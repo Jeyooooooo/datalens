@@ -8,11 +8,11 @@ export default function DataPreview({ rows, columns, startRow }) {
   const showNumbers = startRow !== undefined
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+    <div className="overflow-x-auto card">
       <table className="min-w-full text-left text-sm">
-        <thead className="bg-stone-100 text-stone-700">
+        <thead className="bg-chip text-ink-soft">
           <tr>
-            {showNumbers && <th className="px-3 py-2 text-right font-medium text-stone-500">#</th>}
+            {showNumbers && <th className="px-3 py-2 text-right font-medium text-muted">#</th>}
             {headers.map((header) => (
               <th key={header} className="whitespace-nowrap px-3 py-2 font-medium">
                 {header}
@@ -22,15 +22,15 @@ export default function DataPreview({ rows, columns, startRow }) {
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr key={index} className="border-t border-stone-100">
+            <tr key={index} className="border-t border-line-soft">
               {showNumbers && (
-                <td className="px-3 py-1.5 text-right tabular-nums text-stone-400">
+                <td className="px-3 py-1.5 text-right font-mono tabular-nums text-faint">
                   {(startRow + index).toLocaleString('en-US')}
                 </td>
               )}
               {headers.map((header) => (
-                <td key={header} className="max-w-xs truncate whitespace-nowrap px-3 py-1.5 text-stone-700">
-                  {isMissing(row[header]) ? <span className="text-stone-400">–</span> : String(row[header])}
+                <td key={header} className="max-w-xs truncate whitespace-nowrap px-3 py-1.5 font-mono text-[13px] text-ink-soft">
+                  {isMissing(row[header]) ? <span className="text-faint">–</span> : String(row[header])}
                 </td>
               ))}
             </tr>

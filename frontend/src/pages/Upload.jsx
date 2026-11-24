@@ -66,8 +66,8 @@ export default function Upload() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-10">
       <div>
-        <h1 className="text-2xl font-bold text-stone-900">Upload your data</h1>
-        <p className="mt-1 text-stone-600">Choose a CSV file to preview it, then run the analysis.</p>
+        <h1 className="text-2xl font-bold text-ink">Upload your data</h1>
+        <p className="mt-1 text-muted">Choose a CSV file to preview it, then run the analysis.</p>
       </div>
 
       {!file && <Dropzone onFile={handleFile} onError={setFileError} />}
@@ -76,11 +76,11 @@ export default function Upload() {
 
       {file && (
         <section className="flex flex-col gap-4">
-          <div className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 card p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="break-all font-medium text-stone-900">{file.name}</p>
+              <p className="break-all font-medium text-ink">{file.name}</p>
               {preview && (
-                <p className="text-sm text-stone-500">
+                <p className="text-sm text-muted">
                   {formatNumber(preview.rowCount)} rows · {formatNumber(preview.columns.length)} columns
                 </p>
               )}
@@ -89,14 +89,14 @@ export default function Upload() {
               <button
                 type="button"
                 onClick={reset}
-                className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
+                className="rounded-lg border border-line-strong px-4 py-2 text-sm font-medium text-ink-soft hover:bg-chip"
               >
                 Choose another file
               </button>
               <button
                 type="button"
                 onClick={() => run(() => analyzeFile(file), { kind: 'file', file })}
-                className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white hover:bg-accent-dark"
+                className="rounded-lg bg-ink px-5 py-2 text-sm font-medium text-white hover:bg-accent"
               >
                 Analyze
               </button>
@@ -105,7 +105,7 @@ export default function Upload() {
 
           {preview?.rows.length > 0 && (
             <div>
-              <h2 className="mb-2 text-sm font-semibold text-stone-700">
+              <h2 className="mb-2 text-sm font-semibold text-ink-soft">
                 Preview (first {Math.min(PREVIEW_ROWS, preview.rowCount)} rows)
               </h2>
               <DataPreview rows={preview.rows} columns={preview.columns} />

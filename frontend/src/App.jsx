@@ -32,8 +32,8 @@ export default function App() {
 function NotFound() {
   return (
     <div className="mx-auto max-w-xl px-4 py-20 text-center">
-      <h1 className="text-2xl font-bold text-stone-900">Page not found</h1>
-      <Link to="/" className="mt-4 inline-block font-medium text-accent hover:underline">
+      <h1 className="text-2xl font-bold text-ink">Page not found</h1>
+      <Link to="/" className="mt-4 inline-block font-medium text-accent-dark hover:underline">
         Go to the home page
       </Link>
     </div>

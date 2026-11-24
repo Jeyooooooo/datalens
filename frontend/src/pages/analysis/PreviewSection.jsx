@@ -71,11 +71,11 @@ export default function PreviewSection({ analysis }) {
   return (
     <section>
       <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="font-semibold text-stone-900">
+        <h2 className="font-semibold text-ink">
           Rows {formatNumber(shown.start)}–{formatNumber(end)}{' '}
-          <span className="font-normal text-stone-500">of {formatNumber(totalRows)}</span>
+          <span className="font-normal text-muted">of {formatNumber(totalRows)}</span>
         </h2>
-        <div role="group" aria-label="Which rows to show" className="flex rounded-lg border border-stone-300 bg-white p-0.5 text-sm">
+        <div role="group" aria-label="Which rows to show" className="flex rounded-lg border border-line-strong bg-surface p-0.5 text-sm">
           {MODES.map((option) => (
             <button
               key={option.id}
@@ -83,7 +83,7 @@ export default function PreviewSection({ analysis }) {
               aria-pressed={mode === option.id}
               onClick={() => chooseMode(option.id)}
               className={`rounded-md px-3 py-1.5 font-medium ${
-                mode === option.id ? 'bg-accent text-white' : 'text-stone-600 hover:bg-stone-100'
+                mode === option.id ? 'bg-accent text-white' : 'text-muted hover:bg-chip'
               }`}
             >
               {option.label}
@@ -93,17 +93,17 @@ export default function PreviewSection({ analysis }) {
       </div>
 
       {mode === 'custom' && (
-        <form onSubmit={showCustom} className="mb-3 flex flex-wrap items-end gap-3 rounded-xl border border-stone-200 bg-white p-3">
+        <form onSubmit={showCustom} className="mb-3 flex flex-wrap items-end gap-3 card p-3">
           <RowInput label="From row" value={from} onChange={setFrom} max={totalRows} />
           <RowInput label="To row" value={to} onChange={setTo} max={totalRows} />
           <button
             type="submit"
             disabled={Boolean(problem) || loading}
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
           >
             Show rows
           </button>
-          <p className="basis-full text-xs text-stone-500">
+          <p className="basis-full text-xs text-muted">
             {problem ?? `Up to ${MAX_CUSTOM_ROWS} rows at a time.`}
           </p>
         </form>
@@ -120,7 +120,7 @@ export default function PreviewSection({ analysis }) {
 function RowInput({ label, value, onChange, max }) {
   return (
     <label className="flex flex-col gap-1 text-sm">
-      <span className="font-medium text-stone-700">{label}</span>
+      <span className="font-medium text-ink-soft">{label}</span>
       <input
         type="number"
         inputMode="numeric"
@@ -128,7 +128,7 @@ function RowInput({ label, value, onChange, max }) {
         max={max}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-28 rounded-lg border border-stone-300 px-3 py-2 tabular-nums text-stone-800 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light"
+        className="w-28 rounded-lg border border-line-strong px-3 py-2 font-mono tabular-nums text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light"
       />
     </label>
   )

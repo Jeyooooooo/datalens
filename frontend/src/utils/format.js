@@ -35,6 +35,18 @@ export function formatPct(value) {
   return `${formatNumber(value)}%`
 }
 
+/**
+ * Short date for chart axes, where space is tight: "May 15" for days and weeks,
+ * "Jan '24" for the first of a month (monthly data), so years stay visible.
+ */
+export function formatDateShort(isoDate) {
+  const date = new Date(`${String(isoDate).slice(0, 10)}T00:00:00Z`)
+  if (Number.isNaN(date.getTime())) return String(isoDate)
+  const month = date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })
+  if (date.getUTCDate() === 1) return `${month} '${String(date.getUTCFullYear()).slice(2)}`
+  return `${month} ${date.getUTCDate()}`
+}
+
 /** "2024-05-01" -> "May 1, 2024". Dates are read as UTC so they don't shift a day. */
 export function formatDate(isoDate) {
   const date = new Date(`${String(isoDate).slice(0, 10)}T00:00:00Z`)

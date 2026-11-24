@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { formatDate, formatNumber, formatTick } from '../../utils/format'
+import { formatDate, formatDateShort, formatNumber, formatTick } from '../../utils/format'
 import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, GRID, SURFACE, TICK } from './chartTheme'
 
 /**
@@ -40,7 +40,7 @@ export default function ForecastChartView({ result, xLabel, yLabel, height = 300
           <XAxis
             dataKey="label"
             tick={TICK}
-            tickFormatter={formatDate}
+            tickFormatter={formatDateShort}
             stroke={GRID}
             minTickGap={24}
             label={{ value: xLabel, position: 'insideBottom', offset: -12, ...AXIS_LABEL }}
@@ -88,7 +88,7 @@ export default function ForecastChartView({ result, xLabel, yLabel, height = 300
 
 function Legend() {
   return (
-    <ul className="mb-2 flex flex-wrap gap-4 text-xs text-stone-600">
+    <ul className="mb-2 flex flex-wrap gap-4 text-xs text-muted">
       <li className="flex items-center gap-1.5">
         <svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke={ACCENT} strokeWidth="2" /></svg>
         Actual
@@ -110,20 +110,20 @@ function ForecastTooltip({ active, payload, label, yLabel }) {
   const row = payload[0].payload
   const isForecast = row.actual === undefined
   return (
-    <div className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs shadow-md">
-      <p className="font-medium text-stone-900">{formatDate(label)}</p>
+    <div className="card px-3 py-2 text-xs">
+      <p className="font-medium text-ink">{formatDate(label)}</p>
       {isForecast ? (
         <>
-          <p className="text-stone-600">
-            Forecast {yLabel}: <span className="font-semibold text-stone-900">{formatNumber(row.predicted)}</span>
+          <p className="text-muted">
+            Forecast {yLabel}: <span className="font-semibold text-ink">{formatNumber(row.predicted)}</span>
           </p>
-          <p className="text-stone-500">
+          <p className="text-muted">
             Likely range: {formatNumber(row.band[0])} to {formatNumber(row.band[1])}
           </p>
         </>
       ) : (
-        <p className="text-stone-600">
-          {yLabel}: <span className="font-semibold text-stone-900">{formatNumber(row.actual)}</span>
+        <p className="text-muted">
+          {yLabel}: <span className="font-semibold text-ink">{formatNumber(row.actual)}</span>
         </p>
       )}
     </div>

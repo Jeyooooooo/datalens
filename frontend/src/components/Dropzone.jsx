@@ -29,20 +29,20 @@ export default function Dropzone({ onFile, onError }) {
   return (
     <div
       {...getRootProps()}
-      className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-12 text-center transition-colors ${
+      className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-12 text-center transition-colors ${
         isDragActive
           ? 'border-accent bg-accent-light'
-          : 'border-stone-300 bg-white hover:border-accent hover:bg-stone-50'
+          : 'border-line-strong bg-surface hover:border-accent hover:bg-chip'
       }`}
     >
       <input {...getInputProps()} />
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-10 w-10 text-accent" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 16V4m0 0L8 8m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
       </svg>
-      <p className="font-medium text-stone-800">
+      <p className="font-medium text-ink-soft">
         {isDragActive ? 'Drop your CSV file here' : 'Drag and drop a CSV file, or click to browse'}
       </p>
-      <p className="text-sm text-stone-500">CSV only, up to {MAX_UPLOAD_MB} MB</p>
+      <p className="text-sm text-muted">CSV only, up to {MAX_UPLOAD_MB} MB</p>
     </div>
   )
 }

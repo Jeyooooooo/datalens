@@ -28,21 +28,21 @@ export default function OverviewTab({ analysis, openTab }) {
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div>
-          <h2 className="mb-3 font-semibold text-stone-900">Column types</h2>
-          <div className="mb-3 flex flex-wrap gap-2 text-sm text-stone-700">
+          <h2 className="mb-3 font-semibold text-ink">Column types</h2>
+          <div className="mb-3 flex flex-wrap gap-2 text-sm text-ink-soft">
             {TYPE_ORDER.filter((type) => overview.column_types[type] > 0).map((type) => (
-              <span key={type} className="rounded-lg border border-stone-200 bg-white px-3 py-1">
+              <span key={type} className="card px-3 py-1">
                 <span className="font-semibold">{overview.column_types[type]}</span> {type}
               </span>
             ))}
           </div>
-          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+          <ul className="divide-y divide-line-soft card">
             {columns.map((column) => (
               <li key={column.name} className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
-                <span className="truncate font-medium text-stone-800">{column.name}</span>
+                <span className="truncate font-medium text-ink-soft">{column.name}</span>
                 <span className="flex shrink-0 items-center gap-3">
                   {column.missing > 0 && (
-                    <span className="text-xs text-stone-500">{formatPct(column.missing_pct)} missing</span>
+                    <span className="text-xs text-muted">{formatPct(column.missing_pct)} missing</span>
                   )}
                   <TypeBadge type={column.type} />
                 </span>
@@ -53,9 +53,9 @@ export default function OverviewTab({ analysis, openTab }) {
 
         <div>
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 className="font-semibold text-stone-900">Top insights</h2>
+            <h2 className="font-semibold text-ink">Top insights</h2>
             {insights.length > 3 && (
-              <button type="button" onClick={() => openTab('insights')} className="text-sm font-medium text-accent hover:underline">
+              <button type="button" onClick={() => openTab('insights')} className="text-sm font-medium text-accent-dark hover:underline">
                 See all {insights.length}
               </button>
             )}

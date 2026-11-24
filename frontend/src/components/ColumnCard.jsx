@@ -1,4 +1,4 @@
-import { formatDate, formatNumber, formatPct } from '../utils/format'
+import { formatDate, formatDateShort, formatNumber, formatPct } from '../utils/format'
 import BarChartView from './charts/BarChartView'
 import ChartCard from './charts/ChartCard'
 import LineChartView from './charts/LineChartView'
@@ -7,9 +7,9 @@ import TypeBadge from './TypeBadge'
 /** One column's profile: type, missing/unique counts, stats and its chart. */
 export default function ColumnCard({ column }) {
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-4">
+    <article className="flex flex-col gap-3 card p-4">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="break-all font-semibold text-stone-900">{column.name}</h3>
+        <h3 className="break-all font-semibold text-ink">{column.name}</h3>
         <TypeBadge type={column.type} />
       </header>
 
@@ -29,8 +29,8 @@ export default function ColumnCard({ column }) {
 function Stat({ label, value }) {
   return (
     <div>
-      <dt className="text-xs text-stone-500">{label}</dt>
-      <dd className="font-medium tabular-nums text-stone-800">{value}</dd>
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="font-medium font-mono tabular-nums text-ink-soft">{value}</dd>
     </div>
   )
 }
@@ -92,7 +92,7 @@ function ColumnChart({ column }) {
       title={`Rows over time (${name})`}
       table={{ rows: chart.data, xKey: 'label', yKey: 'value', xLabel: 'Period starting', yLabel: 'Rows', formatX: formatDate }}
     >
-      <LineChartView data={chart.data} xLabel={name} yLabel="Rows" formatX={formatDate} height={220} />
+      <LineChartView data={chart.data} xLabel={name} yLabel="Rows" formatX={formatDate} formatXTick={formatDateShort} height={220} />
     </ChartCard>
   )
 }

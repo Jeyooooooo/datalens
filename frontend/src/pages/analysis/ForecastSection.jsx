@@ -44,7 +44,7 @@ export default function ForecastSection({ datasetId, dateColumn, numericColumns 
 
   return (
     <section>
-      <h2 className="mb-3 font-semibold text-stone-900">Forecast</h2>
+      <h2 className="mb-3 font-semibold text-ink">Forecast</h2>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <Select label="Column" value={valueColumn} onChange={setValueColumn}>
           {numericColumns.map((name) => (
@@ -81,7 +81,7 @@ export default function ForecastSection({ datasetId, dateColumn, numericColumns 
             {/* Short axis label: a long one gets cut off along the chart's height. */}
             <ForecastChartView result={result} xLabel={dateColumn} yLabel={`${agg === 'mean' ? 'Avg' : 'Total'} ${valueColumn}`} />
           </ChartCard>
-          <p className="mt-3 max-w-3xl text-sm text-stone-700">{result.summary}</p>
+          <p className="mt-3 max-w-3xl text-sm text-ink-soft">{result.summary}</p>
         </div>
       )}
     </section>
@@ -91,11 +91,11 @@ export default function ForecastSection({ datasetId, dateColumn, numericColumns 
 function Select({ label, value, onChange, children }) {
   return (
     <label className="flex flex-col gap-1 text-sm sm:w-56">
-      <span className="font-medium text-stone-700">{label}</span>
+      <span className="font-medium text-ink-soft">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-800 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light"
+        className="rounded-lg border border-line-strong bg-surface px-3 py-2 text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light"
       >
         {children}
       </select>

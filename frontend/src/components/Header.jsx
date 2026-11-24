@@ -8,22 +8,24 @@ const links = [
 
 export default function Header() {
   return (
-    <header className="border-b border-stone-200 bg-white">
+    // Semi-transparent with a blur, so the graph-paper background shows through.
+    <header className="sticky top-0 z-20 border-b border-line bg-surface/75 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="flex items-center gap-2 font-semibold text-stone-900">
-          <img src="/favicon.svg" alt="" className="h-6 w-6" />
-          DataLens
+        <Link to="/" className="flex items-center gap-2.5">
+          <img src="/favicon.svg" alt="" className="h-7 w-7" />
+          <span className="text-lg font-bold tracking-tight text-ink">DataLens</span>
+          <span className="label-mono hidden rounded border border-line px-1.5 py-0.5 text-muted sm:inline">
+            CSV → insights
+          </span>
         </Link>
-        <nav className="flex gap-1 text-sm">
+        <nav className="flex gap-5 text-sm">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `rounded-md px-3 py-1.5 ${
-                  isActive
-                    ? 'bg-accent-light font-medium text-accent-dark'
-                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                `border-b-2 py-1 font-medium transition-colors ${
+                  isActive ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink'
                 }`
               }
             >

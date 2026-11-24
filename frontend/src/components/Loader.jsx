@@ -3,8 +3,8 @@ export default function Loader({ message = 'Loading…', hint }) {
   return (
     <div role="status" className="flex flex-col items-center gap-3 py-12 text-center">
       <div className="h-10 w-10 animate-spin rounded-full border-4 border-accent-light border-t-accent" />
-      <p className="font-medium text-stone-800">{message}</p>
-      {hint && <p className="max-w-sm text-sm text-stone-500">{hint}</p>}
+      <p className="font-medium text-ink-soft">{message}</p>
+      {hint && <p className="max-w-sm text-sm text-muted">{hint}</p>}
     </div>
   )
 }

@@ -6,7 +6,7 @@ import LineChartView from '../../components/charts/LineChartView'
 import ScatterChartView from '../../components/charts/ScatterChartView'
 import ApiError from '../../components/ApiError'
 import Loader from '../../components/Loader'
-import { formatDate, formatNumber } from '../../utils/format'
+import { formatDate, formatDateShort, formatNumber } from '../../utils/format'
 
 const AGGREGATIONS = [
   { value: 'mean', label: 'Average' },
@@ -84,7 +84,7 @@ export default function ExploreTab({ analysis }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <form onSubmit={buildChart} className="grid gap-4 rounded-xl border border-stone-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
+      <form onSubmit={buildChart} className="grid gap-4 card p-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
         <Select label="X axis" value={settings.x} onChange={update('x')}>
           {columns.map((c) => (
             <option key={c.name} value={c.name}>{c.name} ({c.type})</option>
@@ -114,18 +114,18 @@ export default function ExploreTab({ analysis }) {
         <button
           type="submit"
           disabled={Boolean(problem) || loading}
-          className="rounded-lg bg-accent px-4 py-2 font-medium text-white hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-lg bg-ink px-4 py-2 font-medium text-white hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
         >
           Build chart
         </button>
-        {problem && <p className="text-sm text-stone-500 sm:col-span-2 lg:col-span-5">{problem}</p>}
+        {problem && <p className="text-sm text-muted sm:col-span-2 lg:col-span-5">{problem}</p>}
       </form>
 
       {loading && <Loader message="Building chart…" />}
       <ApiError error={error} />
       {!loading && result && <ExploreChart result={result} typeOf={typeOf} />}
       {!loading && !result && !error && (
-        <p className="text-sm text-stone-500">Pick your columns and press “Build chart”.</p>
+        <p className="text-sm text-muted">Pick your columns and press “Build chart”.</p>
       )}
     </div>
   )
@@ -134,10 +134,10 @@ export default function ExploreTab({ analysis }) {
 function Select({ label, children, ...props }) {
   return (
     <label className="flex flex-col gap-1 text-sm">
-      <span className="font-medium text-stone-700">{label}</span>
+      <span className="font-medium text-ink-soft">{label}</span>
       <select
         {...props}
-        className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-stone-800 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light disabled:bg-stone-100 disabled:text-stone-400"
+        className="rounded-lg border border-line-strong bg-surface px-3 py-2 text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light disabled:bg-chip disabled:text-faint"
       >
         {children}
       </select>
@@ -148,7 +148,7 @@ function Select({ label, children, ...props }) {
 function ExploreChart({ result, typeOf }) {
   const { settings, data, chart } = result
   if (data.length === 0) {
-    return <p className="text-sm text-stone-500">No data to show for these choices.</p>
+    return <p className="text-sm text-muted">No data to show for these choices.</p>
   }
 
   const xIsDate = typeOf[settings.x] === 'datetime'
@@ -169,7 +169,7 @@ function ExploreChart({ result, typeOf }) {
     <ChartCard title={title} subtitle={subtitle} table={table}>
       {chart === 'scatter' && <ScatterChartView data={data} xLabel={settings.x} yLabel={settings.y} />}
       {chart === 'line' && (
-        <LineChartView data={points} xLabel={settings.x} yLabel={yLabel} formatX={formatX} height={320} />
+        <LineChartView data={points} xLabel={settings.x} yLabel={yLabel} formatX={formatX} formatXTick={xIsDate ? formatDateShort : formatX} height={320} />
       )}
       {chart === 'bar' && (
         <BarChartView
@@ -177,6 +177,7 @@ function ExploreChart({ result, typeOf }) {
           xLabel={settings.x}
           yLabel={yLabel}
           formatX={formatX}
+          formatXTick={xIsDate ? formatDateShort : formatX}
           orientation={xIsDate ? 'vertical' : 'horizontal'}
           height={xIsDate ? 320 : undefined}
         />

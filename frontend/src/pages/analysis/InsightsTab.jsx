@@ -5,7 +5,7 @@ export default function InsightsTab({ analysis }) {
   return (
     <div className="max-w-3xl">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-muted">
           Findings are generated automatically by simple rules. Correlations show that values
           move together, not that one causes the other.
         </p>
@@ -15,7 +15,7 @@ export default function InsightsTab({ analysis }) {
             onClick={() =>
               downloadFile(`${baseName(analysis.filename)}_insights.csv`, insightsToCsv(analysis.insights), 'text/csv')
             }
-            className="shrink-0 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-100"
+            className="shrink-0 rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-chip"
           >
             Download CSV
           </button>

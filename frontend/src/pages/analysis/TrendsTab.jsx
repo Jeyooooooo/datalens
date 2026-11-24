@@ -5,7 +5,7 @@ import LineChartView from '../../components/charts/LineChartView'
 import ApiError from '../../components/ApiError'
 import InsightList from '../../components/InsightList'
 import Loader from '../../components/Loader'
-import { formatDate } from '../../utils/format'
+import { formatDate, formatDateShort } from '../../utils/format'
 import ForecastSection from './ForecastSection'
 
 const MAX_TREND_CHARTS = 6
@@ -32,7 +32,7 @@ export default function TrendsTab({ analysis }) {
     <div className="flex flex-col gap-8">
       {trendInsights.length > 0 && (
         <section className="max-w-3xl">
-          <h2 className="mb-3 font-semibold text-stone-900">Trend insights</h2>
+          <h2 className="mb-3 font-semibold text-ink">Trend insights</h2>
           <InsightList insights={trendInsights} grouped={false} />
         </section>
       )}
@@ -46,13 +46,13 @@ export default function TrendsTab({ analysis }) {
       )}
 
       <section>
-        <h2 className="mb-3 font-semibold text-stone-900">Over time, by {dateColumn.name}</h2>
+        <h2 className="mb-3 font-semibold text-ink">Over time, by {dateColumn.name}</h2>
         <div className="grid items-start gap-4 lg:grid-cols-2">
           <ChartCard
             title="Number of rows over time"
             table={{ rows: dateColumn.chart.data, xKey: 'label', yKey: 'value', xLabel: 'Period starting', yLabel: 'Rows', formatX: formatDate }}
           >
-            <LineChartView data={dateColumn.chart.data} xLabel={dateColumn.name} yLabel="Rows" formatX={formatDate} />
+            <LineChartView data={dateColumn.chart.data} xLabel={dateColumn.name} yLabel="Rows" formatX={formatDate} formatXTick={formatDateShort} />
           </ChartCard>
 
           {series.map(({ column, data }) => (
@@ -61,7 +61,7 @@ export default function TrendsTab({ analysis }) {
               title={`Average ${column} over time`}
               table={{ rows: data, xKey: 'label', yKey: 'value', xLabel: 'Period starting', yLabel: `Average ${column}`, formatX: formatDate }}
             >
-              <LineChartView data={data} xLabel={dateColumn.name} yLabel={`Avg ${column}`} formatX={formatDate} />
+              <LineChartView data={data} xLabel={dateColumn.name} yLabel={`Avg ${column}`} formatX={formatDate} formatXTick={formatDateShort} />
             </ChartCard>
           ))}
         </div>

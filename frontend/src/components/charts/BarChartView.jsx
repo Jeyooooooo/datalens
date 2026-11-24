@@ -34,6 +34,7 @@ export default function BarChartView({
   yLabel,
   orientation = 'vertical',
   formatX = String,
+  formatXTick = formatX, // x-axis labels; can be shorter than the tooltip text
   height,
 }) {
   const horizontal = orientation === 'horizontal'
@@ -83,7 +84,7 @@ export default function BarChartView({
         <XAxis
           dataKey={xKey}
           tick={TICK}
-          tickFormatter={formatX}
+          tickFormatter={formatXTick}
           stroke={GRID}
           label={{ value: xLabel, position: 'insideBottom', offset: -12, ...AXIS_LABEL }}
         />
