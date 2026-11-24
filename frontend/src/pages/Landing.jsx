@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { analyzeSample, checkHealth } from '../api/client'
 import ErrorMessage from '../components/ErrorMessage'
 import { AnalysisLoader } from '../components/Loader'
+import ProcessSteps from '../components/ProcessSteps'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
 
 const SAMPLE_SOURCE = { kind: 'sample' }
@@ -81,16 +82,8 @@ export default function Landing() {
         ))}
       </ul>
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-3">
-        {steps.map((step, index) => (
-          <div key={step.title} className="card p-5">
-            <span className="font-mono text-sm font-medium text-accent-dark">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <h2 className="mt-2 font-semibold text-ink">{step.title}</h2>
-            <p className="mt-1 text-sm text-muted">{step.text}</p>
-          </div>
-        ))}
+      <section className="mt-6" aria-label="How it works">
+        <ProcessSteps steps={steps} />
       </section>
     </div>
   )
