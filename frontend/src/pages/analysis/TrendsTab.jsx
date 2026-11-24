@@ -6,17 +6,18 @@ import ErrorMessage from '../../components/ErrorMessage'
 import InsightList from '../../components/InsightList'
 import Loader from '../../components/Loader'
 import { formatDate } from '../../utils/format'
+import ForecastSection from './ForecastSection'
 
 const MAX_TREND_CHARTS = 6
 
 /**
- * Time-based view, using the first date column: rows over time, the average of
- * each numeric column over time (fetched from /api/explore), and trend insights.
+ * Time-based view, using the first date column: trend insights, a forecast,
+ * rows over time, and the average of each numeric column over time.
  */
 export default function TrendsTab({ analysis }) {
   const dateColumn = analysis.columns.find((column) => column.type === 'datetime')
   const numericNames = analysis.columns
-    .filter((column) => column.type === 'numeric')
+    .filter((column) => column.type === 'numeric' && !column.is_id) // an ID's average is meaningless
     .slice(0, MAX_TREND_CHARTS)
     .map((column) => column.name)
   const trendInsights = analysis.insights.filter((insight) => insight.category === 'trend')
@@ -34,6 +35,14 @@ export default function TrendsTab({ analysis }) {
           <h2 className="mb-3 font-semibold text-stone-900">Trend insights</h2>
           <InsightList insights={trendInsights} grouped={false} />
         </section>
+      )}
+
+      {numericNames.length > 0 && (
+        <ForecastSection
+          datasetId={analysis.dataset_id}
+          dateColumn={dateColumn.name}
+          numericColumns={numericNames}
+        />
       )}
 
       <section>

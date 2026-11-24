@@ -6,8 +6,20 @@ import pandas as pd
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 
 from app.config import Settings, get_settings
-from app.schemas import AnalyzeResponse, ExploreRequest, ExploreResponse, HealthResponse
+from app.schemas import (
+    AnalyzeResponse,
+    AnomalyResponse,
+    DatasetRequest,
+    ExploreRequest,
+    ExploreResponse,
+    ForecastRequest,
+    ForecastResponse,
+    HealthResponse,
+)
+from app.services.anomalies import AnomalyError, detect_anomalies
+from app.services.cleaning import suggest_cleaning
 from app.services.explore import ExploreError, build_chart_data
+from app.services.forecast import ForecastError, build_forecast
 from app.services.insights import generate_insights
 from app.services.loader import CSVValidationError, load_csv
 from app.services.profiler import (
@@ -17,7 +29,7 @@ from app.services.profiler import (
     prepare_dataframe,
     profile_columns,
 )
-from app.services.store import DatasetStore, get_store
+from app.services.store import DatasetStore, StoredDataset, get_store
 
 router = APIRouter(prefix="/api")
 
@@ -36,9 +48,21 @@ def run_analysis(df: pd.DataFrame, filename: str, store: DatasetStore) -> Analyz
         overview=build_overview(df, column_types),
         columns=profile_columns(typed, column_types),
         insights=generate_insights(typed, column_types),
+        cleaning=suggest_cleaning(df, typed, column_types),
         has_datetime="datetime" in column_types.values(),
         preview=build_preview(df),
     )
+
+
+def get_dataset_or_404(store: DatasetStore, dataset_id: str) -> StoredDataset:
+    """Look up a stored dataset, or tell the user to upload it again."""
+    dataset = store.get(dataset_id)
+    if dataset is None:
+        raise HTTPException(
+            status_code=404,
+            detail="This dataset has expired or doesn't exist. Please upload your file again.",
+        )
+    return dataset
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -77,12 +101,7 @@ def explore(
     request: ExploreRequest, store: DatasetStore = Depends(get_store)
 ) -> ExploreResponse:
     """Chart data for the columns, aggregation and chart type the user picked."""
-    dataset = store.get(request.dataset_id)
-    if dataset is None:
-        raise HTTPException(
-            status_code=404,
-            detail="This dataset has expired or doesn't exist. Please upload your file again.",
-        )
+    dataset = get_dataset_or_404(store, request.dataset_id)
     try:
         data = build_chart_data(
             dataset.df,
@@ -96,3 +115,35 @@ def explore(
     except ExploreError as error:
         raise HTTPException(status_code=400, detail=str(error)) from None
     return ExploreResponse(chart=request.chart, data=data)
+
+
+@router.post("/anomalies", response_model=AnomalyResponse)
+def anomalies(
+    request: DatasetRequest, store: DatasetStore = Depends(get_store)
+) -> AnomalyResponse:
+    """Find unusual rows in a stored dataset (Isolation Forest)."""
+    dataset = get_dataset_or_404(store, request.dataset_id)
+    try:
+        result = detect_anomalies(dataset.df, dataset.column_types)
+    except AnomalyError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from None
+    return AnomalyResponse(**result)
+
+
+@router.post("/forecast", response_model=ForecastResponse)
+def forecast(
+    request: ForecastRequest, store: DatasetStore = Depends(get_store)
+) -> ForecastResponse:
+    """Extend a numeric column's trend over time a few periods into the future."""
+    dataset = get_dataset_or_404(store, request.dataset_id)
+    try:
+        result = build_forecast(
+            dataset.df,
+            dataset.column_types,
+            value_col=request.value_column,
+            date_col=request.date_column,
+            agg=request.agg,
+        )
+    except ForecastError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from None
+    return ForecastResponse(**result)

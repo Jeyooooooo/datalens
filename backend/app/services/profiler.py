@@ -1,5 +1,6 @@
 """Describe a dataset: column types, overview, per-column profiles, preview."""
 
+import re
 import warnings
 from typing import Any
 
@@ -131,6 +132,23 @@ def detect_column_type(series: pd.Series) -> str:
 def detect_column_types(df: pd.DataFrame) -> dict[str, str]:
     """Map each column name to its detected type."""
     return {str(name): detect_column_type(df[name]) for name in df.columns}
+
+
+def looks_like_id(name: str) -> bool:
+    """True for names like "id", "user_id", "Order ID" or "customerId"."""
+    ends_with_id_word = re.search(r"(^|[_\s-])id$", name, re.IGNORECASE)
+    camel_case_id = re.search(r"[a-z](Id|ID)$", name)
+    return bool(ends_with_id_word or camel_case_id)
+
+
+def measure_columns(column_types: dict[str, str]) -> list[str]:
+    """Numeric columns that measure something. ID columns are left out, because
+    the average, trend or outliers of an ID number aren't meaningful."""
+    return [
+        name
+        for name, kind in column_types.items()
+        if kind == "numeric" and not looks_like_id(name)
+    ]
 
 
 # --- Overview and preview ---------------------------------------------------
@@ -312,6 +330,7 @@ def profile_column(name: str, values: pd.Series, kind: str) -> dict[str, Any]:
     return to_json_safe({
         "name": name,
         "type": kind,
+        "is_id": looks_like_id(name),
         "missing": missing,
         "missing_pct": round(missing / len(values) * 100, 2) if len(values) else 0.0,
         "unique": int(values.nunique()),

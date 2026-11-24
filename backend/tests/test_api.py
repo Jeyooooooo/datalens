@@ -142,3 +142,52 @@ def test_explore_rejects_invalid_options(client):
         "dataset_id": "x", "x": "a", "agg": "max", "chart": "pie",
     })
     assert response.status_code == 422
+
+
+# --- Phase 4: cleaning, anomalies, forecast ---------------------------------
+
+
+def test_analyze_includes_cleaning_suggestions(client):
+    body = upload(client, read_fixture("messy.csv"), "messy.csv").json()
+    types = {item["type"] for item in body["cleaning"]}
+    assert {"duplicates", "convert_numeric", "fill_missing"} <= types
+
+
+def test_anomalies_endpoint(client):
+    dataset_id = client.get("/api/sample").json()["dataset_id"]
+    response = client.post("/api/anomalies", json={"dataset_id": dataset_id})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["anomaly_count"] > 0
+    assert body["anomalies"][0]["explanation"]
+
+
+def test_anomalies_on_tiny_dataset_returns_400(client):
+    dataset_id = upload(client, read_fixture("clean.csv"), "clean.csv").json()["dataset_id"]
+    response = client.post("/api/anomalies", json={"dataset_id": dataset_id})
+    assert response.status_code == 400
+    assert "at least 20 rows" in response.json()["detail"]
+
+
+def test_forecast_endpoint(client):
+    dataset_id = client.get("/api/sample").json()["dataset_id"]
+    response = client.post("/api/forecast", json={
+        "dataset_id": dataset_id, "value_column": "Usage_Minutes", "agg": "sum",
+    })
+    assert response.status_code == 200
+    body = response.json()
+    assert body["unit"] == "week"
+    assert len(body["forecast"]) > 0
+    assert "If the trend continues" in body["summary"]
+
+
+def test_forecast_bad_column_returns_400(client):
+    dataset_id = client.get("/api/sample").json()["dataset_id"]
+    response = client.post("/api/forecast", json={"dataset_id": dataset_id, "value_column": "App"})
+    assert response.status_code == 400
+
+
+def test_new_endpoints_return_404_for_expired_dataset(client):
+    assert client.post("/api/anomalies", json={"dataset_id": "gone"}).status_code == 404
+    response = client.post("/api/forecast", json={"dataset_id": "gone", "value_column": "x"})
+    assert response.status_code == 404

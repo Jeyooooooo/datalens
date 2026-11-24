@@ -21,6 +21,15 @@ a profile of every column, charts, and insights written in plain English, such a
 - **Trends:** each numeric column averaged over time, when the data has a date column.
 - **Explore:** build your own bar, line or scatter chart from any columns, with sum, average,
   median or count.
+- **Anomaly detection:** an Isolation Forest (scikit-learn) flags unusual rows, including rows
+  whose combination of values is rare, and explains each one ("Usage_Minutes is unusually high
+  (456; typical 9 to 99.6)").
+- **Forecasting:** a linear trend extended a few days, weeks or months ahead, with a rough 95%
+  range and an honest note when the trend is weak.
+- **Cleaning suggestions:** duplicates, numbers stored as text, mixed date formats, inconsistent
+  capitalization, missing values and outliers. Each suggestion comes with the pandas code that
+  applies it, and you can download them all as one Python script.
+- **Export:** download a Markdown report, or the insights as CSV.
 - **Sample dataset** to try the app without uploading anything.
 
 | Insights | Explore |
@@ -31,7 +40,7 @@ a profile of every column, charts, and insights written in plain English, such a
 
 | Part | Tools |
 |---|---|
-| Backend | Python, FastAPI, pandas, NumPy, SciPy, pytest |
+| Backend | Python, FastAPI, pandas, NumPy, SciPy, scikit-learn, pytest |
 | Frontend | React (Vite), Tailwind CSS, React Router, Recharts, react-dropzone, PapaParse |
 | Hosting (planned) | Azure App Service (backend), Vercel (frontend) |
 
@@ -48,8 +57,10 @@ can reuse it, then it's discarded.
 3. The profiler computes statistics and chart data for each column.
 4. Each insight rule is a small, separately tested function. The results are sorted by importance
    and the top 15 are returned.
-5. The React frontend shows everything in tabs. The Trends and Explore tabs request extra chart data from
-   the API on demand.
+5. Cleaning suggestions are rule-based too. Each rule returns the issue, the fix, and a pandas snippet.
+6. Anomaly detection and forecasts run on demand, when you open their tab, so the main analysis
+   stays fast.
+7. The React frontend shows everything in tabs.
 
 ## Running it locally
 
@@ -89,17 +100,17 @@ pytest
 | POST | `/api/analyze` | Upload a CSV (form field `file`) and get the full analysis |
 | GET | `/api/sample` | The same analysis, run on the built-in sample dataset |
 | POST | `/api/explore` | Chart data for chosen columns, aggregation and chart type |
+| POST | `/api/anomalies` | Unusual rows found by an Isolation Forest |
+| POST | `/api/forecast` | Linear-trend forecast for a numeric column over time |
 
 ## Limitations
 
 - CSV files only, up to 5 MB.
 - Type detection is automatic and can be wrong, for example ID numbers detected as numeric.
 - Insights come from simple rules, not a statistical review. Correlation is not causation.
+- Forecasts follow a straight-line trend and ignore seasonality, so treat them as rough estimates.
 - The sample dataset is synthetic and was generated for this project.
 
 ## Roadmap
 
-- Anomaly detection and simple forecasting (scikit-learn)
-- Exporting insights
-- Data cleaning suggestions
 - Deployment to Azure and Vercel

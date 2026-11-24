@@ -2,7 +2,7 @@ const GITHUB_URL = 'https://github.com/Jeyooooooo/datalens'
 
 const stack = [
   ['Frontend', 'React (Vite), Tailwind CSS, React Router, Recharts, react-dropzone, PapaParse'],
-  ['Backend', 'Python, FastAPI, pandas, NumPy, SciPy'],
+  ['Backend', 'Python, FastAPI, pandas, NumPy, SciPy, scikit-learn'],
   ['Hosting', 'Vercel (frontend) and Azure App Service (backend)'],
 ]
 
@@ -11,6 +11,7 @@ const limitations = [
   'Uploaded data is kept in memory for 30 minutes and never saved to disk or a database.',
   'Column types are detected automatically and can occasionally be wrong (for example, ID numbers treated as numeric).',
   'Insights come from simple statistical rules. Correlation does not mean causation.',
+  'Forecasts follow a straight-line trend and ignore seasonal patterns: treat them as rough estimates.',
   'The free server sleeps when idle, so the first request may take up to a minute.',
 ]
 
@@ -23,7 +24,9 @@ export default function About() {
           DataLens is a portfolio project that automates the first step of data analysis. Upload
           a CSV file and it detects each column’s type, profiles missing values and
           distributions, draws a chart for every column, and writes short insights in plain
-          English: trends, outliers, strong correlations, and data quality issues.
+          English: trends, outliers, strong correlations, and data quality issues. It also flags
+          unusual rows with an Isolation Forest, forecasts trends, and suggests cleaning steps
+          with ready-to-run pandas code.
         </p>
       </section>
 

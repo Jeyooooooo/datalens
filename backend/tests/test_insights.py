@@ -220,7 +220,7 @@ def test_no_weekday_insight_with_fewer_than_14_dates():
 
 
 def test_looks_like_id():
-    from app.services.insights import looks_like_id
+    from app.services.profiler import looks_like_id
 
     for name in ("id", "ID", "user_id", "Order ID", "customerId", "row-id"):
         assert looks_like_id(name), name

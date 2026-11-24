@@ -5,7 +5,6 @@ of insights (possibly empty). generate_insights() runs them all, sorts the
 results by importance and keeps the top 15.
 """
 
-import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import combinations
@@ -14,7 +13,12 @@ import pandas as pd
 from scipy import stats
 
 from app.services.formatting import format_number, format_pct
-from app.services.profiler import count_outliers, iqr_bounds, resample_by_period
+from app.services.profiler import (
+    count_outliers,
+    iqr_bounds,
+    measure_columns,
+    resample_by_period,
+)
 
 MAX_INSIGHTS = 15
 IMPORTANCE_ORDER = {"high": 0, "medium": 1, "low": 2}
@@ -42,16 +46,8 @@ class InsightContext:
         return [name for name, k in self.column_types.items() if k == kind]
 
     def measures(self) -> list[str]:
-        """Numeric columns that measure something (ID columns are left out:
-        the average or trend of an ID number isn't meaningful)."""
-        return [name for name in self.columns_of("numeric") if not looks_like_id(name)]
-
-
-def looks_like_id(name: str) -> bool:
-    """True for names like "id", "user_id", "Order ID" or "customerId"."""
-    ends_with_id_word = re.search(r"(^|[_\s-])id$", name, re.IGNORECASE)
-    camel_case_id = re.search(r"[a-z](Id|ID)$", name)
-    return bool(ends_with_id_word or camel_case_id)
+        """Numeric columns that measure something (ID columns are left out)."""
+        return measure_columns(self.column_types)
 
 
 def make_insight(category: str, importance: str, text: str, columns: list[str]) -> dict:

@@ -1,5 +1,8 @@
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { useDataset } from '../context/DatasetContext'
+import { baseName, downloadFile, markdownReport } from '../utils/exportReport'
+import AnomaliesTab from './analysis/AnomaliesTab'
+import CleaningTab from './analysis/CleaningTab'
 import ColumnsTab from './analysis/ColumnsTab'
 import ExploreTab from './analysis/ExploreTab'
 import InsightsTab from './analysis/InsightsTab'
@@ -12,6 +15,8 @@ const TABS = [
   { id: 'insights', label: 'Insights', Component: InsightsTab },
   { id: 'trends', label: 'Trends', Component: TrendsTab, needsDates: true },
   { id: 'explore', label: 'Explore', Component: ExploreTab },
+  { id: 'anomalies', label: 'Anomalies', Component: AnomaliesTab },
+  { id: 'cleaning', label: 'Cleaning', Component: CleaningTab },
 ]
 
 export default function Analysis() {
@@ -32,12 +37,23 @@ export default function Analysis() {
           <p className="text-sm text-stone-500">Analysis of</p>
           <h1 className="break-all text-2xl font-bold text-stone-900">{analysis.filename}</h1>
         </div>
-        <Link
-          to="/upload"
-          className="self-start rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100 sm:self-auto"
-        >
-          Analyze another file
-        </Link>
+        <div className="flex gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={() =>
+              downloadFile(`${baseName(analysis.filename)}_report.md`, markdownReport(analysis), 'text/markdown')
+            }
+            className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
+          >
+            Download report
+          </button>
+          <Link
+            to="/upload"
+            className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
+          >
+            Analyze another file
+          </Link>
+        </div>
       </div>
 
       <div role="tablist" className="mt-6 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-stone-200">

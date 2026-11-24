@@ -226,6 +226,12 @@ def test_datetime_profile():
     assert profile["chart"]["data"][0] == {"label": "2024-05-01", "value": 1}
 
 
+def test_profile_flags_id_columns():
+    profiles = profiles_by_name("messy.csv")
+    assert profiles["id"]["is_id"] is True
+    assert profiles["score"]["is_id"] is False
+
+
 def test_text_profile_has_no_chart():
     values = pd.Series([f"comment {i:02d}" for i in range(40)])
     profile = profile_column("Notes", values, "text")

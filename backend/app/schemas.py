@@ -39,6 +39,7 @@ class ColumnChart(BaseModel):
 class ColumnProfile(BaseModel):
     name: str
     type: Literal["numeric", "categorical", "datetime", "text", "boolean"]
+    is_id: bool = False  # looks like an ID column (e.g. "user_id"); skipped by trend charts
     missing: int
     missing_pct: float
     unique: int
@@ -55,12 +56,22 @@ class Insight(BaseModel):
     columns: list[str]
 
 
+class CleaningSuggestion(BaseModel):
+    type: str  # e.g. "duplicates", "fill_missing", "convert_numeric"
+    priority: Literal["high", "medium", "low"]
+    columns: list[str]
+    issue: str
+    suggestion: str
+    code: str  # a pandas snippet that applies the fix
+
+
 class AnalyzeResponse(BaseModel):
     dataset_id: str
     filename: str
     overview: Overview
     columns: list[ColumnProfile]
     insights: list[Insight]
+    cleaning: list[CleaningSuggestion]
     has_datetime: bool
     preview: list[dict[str, Any]]
 
@@ -82,3 +93,63 @@ class ExplorePoint(BaseModel):
 class ExploreResponse(BaseModel):
     chart: Literal["bar", "line", "scatter"]
     data: list[ExplorePoint]
+
+
+class DatasetRequest(BaseModel):
+    dataset_id: str
+
+
+class AnomalyReason(BaseModel):
+    column: str
+    value: float
+    typical_low: float
+    typical_high: float
+    direction: Literal["low", "high"]
+
+
+class Anomaly(BaseModel):
+    row: int  # 1-based row number in the uploaded file (header not counted)
+    score: float  # 0-1, higher = more unusual
+    explanation: str
+    reasons: list[AnomalyReason]
+    values: dict[str, Any]  # the full row
+
+
+class AnomalyResponse(BaseModel):
+    columns: list[str]
+    rows_checked: int
+    rows_skipped: int
+    anomaly_count: int
+    anomalies: list[Anomaly]
+    summary: str
+
+
+class ForecastRequest(BaseModel):
+    dataset_id: str
+    value_column: str
+    date_column: str | None = None  # defaults to the first date column
+    agg: Literal["mean", "sum"] = "mean"
+
+
+class HistoryPoint(BaseModel):
+    date: str
+    value: float
+
+
+class ForecastPoint(BaseModel):
+    date: str
+    value: float
+    low: float
+    high: float
+
+
+class ForecastResponse(BaseModel):
+    date_column: str
+    value_column: str
+    agg: Literal["mean", "sum"]
+    unit: Literal["day", "week", "month"]
+    history: list[HistoryPoint]
+    forecast: list[ForecastPoint]
+    slope_per_period: float
+    r2: float
+    summary: str

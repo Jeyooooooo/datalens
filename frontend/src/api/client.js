@@ -24,7 +24,9 @@ async function request(path, options = {}) {
   }
   const body = await response.json().catch(() => null)
   if (!response.ok) {
-    throw new Error(errorMessage(body, response.status))
+    const error = new Error(errorMessage(body, response.status))
+    error.status = response.status // lets pages treat "not enough data" (400) differently
+    throw error
   }
   return body
 }
@@ -51,9 +53,26 @@ export function analyzeSample() {
  * @param {{dataset_id: string, x: string, y?: string|null, agg: string, chart: string, limit?: number}} params
  */
 export function explore(params) {
-  return request('/api/explore', {
+  return postJson('/api/explore', params)
+}
+
+/** Find unusual rows in a stored dataset. */
+export function detectAnomalies(datasetId) {
+  return postJson('/api/anomalies', { dataset_id: datasetId })
+}
+
+/**
+ * Forecast a numeric column a few periods ahead.
+ * @param {{dataset_id: string, value_column: string, date_column?: string, agg?: 'mean'|'sum'}} params
+ */
+export function forecast(params) {
+  return postJson('/api/forecast', params)
+}
+
+function postJson(path, body) {
+  return request(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(params),
+    body: JSON.stringify(body),
   })
 }
