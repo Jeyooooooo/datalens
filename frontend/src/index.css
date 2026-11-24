@@ -55,4 +55,22 @@ body {
   .label-mono {
     @apply font-mono text-[11px] font-medium uppercase tracking-wider;
   }
+  /* A dashed accent line whose dashes move downwards, like data flowing through a pipe. */
+  .flow-line {
+    background-image: repeating-linear-gradient(to bottom, var(--color-accent) 0 6px, transparent 6px 12px);
+    background-size: 100% 12px;
+    animation: flow-down 0.8s linear infinite;
+  }
+}
+
+@keyframes flow-down {
+  to {
+    background-position: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line {
+    animation: none;
+  }
 }

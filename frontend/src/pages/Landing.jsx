@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { analyzeSample, checkHealth } from '../api/client'
 import ErrorMessage from '../components/ErrorMessage'
 import Faq from '../components/Faq'
+import DataPipeline from '../components/DataPipeline'
 import { AnalysisLoader } from '../components/Loader'
 import ProcessSteps from '../components/ProcessSteps'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
@@ -86,6 +87,8 @@ export default function Landing() {
       <section className="mt-6" aria-label="How it works">
         <ProcessSteps steps={steps} />
       </section>
+
+      <DataPipeline />
 
       <Faq />
     </div>
