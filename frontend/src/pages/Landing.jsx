@@ -27,10 +27,6 @@ export default function Landing() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
       <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="label-mono flex items-center gap-2 text-accent-dark">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Automatic exploratory data analysis
-          </p>
           <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl">
             Understand your data{' '}
             {/* A highlighter-style underline behind the words */}

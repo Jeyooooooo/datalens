@@ -14,9 +14,6 @@ export default function Header() {
         <Link to="/" className="flex items-center gap-2.5">
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
           <span className="text-lg font-bold tracking-tight text-ink">DataLens</span>
-          <span className="label-mono hidden rounded border border-line px-1.5 py-0.5 text-muted sm:inline">
-            CSV → insights
-          </span>
         </Link>
         <nav className="flex gap-5 text-sm">
           {links.map((link) => (

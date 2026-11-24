@@ -1,10 +1,6 @@
-const GITHUB_URL = 'https://github.com/Jeyooooooo/datalens'
+import TechStack from '../components/TechStack'
 
-const stack = [
-  ['Frontend', 'React (Vite), Tailwind CSS, React Router, Recharts, react-dropzone, PapaParse'],
-  ['Backend', 'Python, FastAPI, pandas, NumPy, SciPy, scikit-learn'],
-  ['Hosting', 'Vercel (frontend) and Azure App Service (backend)'],
-]
+const GITHUB_URL = 'https://github.com/Jeyooooooo/datalens'
 
 const limitations = [
   'CSV files only, up to 5 MB.',
@@ -31,15 +27,8 @@ export default function About() {
       </section>
 
       <section>
-        <h2 className="mb-3 font-semibold text-ink">Tech stack</h2>
-        <dl className="divide-y divide-line-soft card">
-          {stack.map(([label, value]) => (
-            <div key={label} className="grid gap-1 px-4 py-3 sm:grid-cols-4">
-              <dt className="text-sm font-medium text-muted">{label}</dt>
-              <dd className="text-sm text-ink-soft sm:col-span-3">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <h2 className="mb-4 font-semibold text-ink">Tech stack</h2>
+        <TechStack />
       </section>
 
       <section>
