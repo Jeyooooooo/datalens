@@ -11,3 +11,6 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Claude Code project notes (kept locally, not published)
+CLAUDE.md
