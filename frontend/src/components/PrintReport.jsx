@@ -407,85 +407,105 @@ function DetailsPages({ analysis }) {
 
   return (
     <section className="details">
-      <PageHeading title="Details" subtitle="Every finding, every column, and how to clean the data." />
-      <p className="mt-2 text-[10px] text-faint">
-        Findings come from simple statistical rules: correlation does not imply causation. The original
-        file was not changed; review cleaning steps before running them.
-      </p>
-
-      {groups.length > 0 && (
-        <>
-          <h3 className="mt-4 mb-2 text-sm font-semibold text-ink">All findings</h3>
-          {/* Two columns, so short findings don't leave half the page empty. */}
-          <div className="columns-2 gap-5">
-            {groups.map((group) => (
-              <div key={group.label} className="avoid-break mb-3">
-                <p className="label-mono mb-1 text-accent-dark">{group.label}</p>
-                <ul className="flex flex-col gap-1">
-                  {group.items.map((insight, index) => (
-                    <li key={index} className="flex gap-1.5 text-[11px] leading-snug text-ink-soft">
-                      <span className={`label-mono mt-px h-fit shrink-0 rounded px-1 ${IMPORTANCE_STYLES[insight.importance]}`}>
-                        {insight.importance[0].toUpperCase()}
-                      </span>
-                      {insight.text}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-
-      <h3 className="avoid-break-after mt-5 mb-2 text-sm font-semibold text-ink">Columns</h3>
-      <table className="w-full text-left text-[11px]">
+      {/* The empty header and footer rows repeat on every printed page: they're the
+          top and bottom page margins (see .page-spacer in index.css). */}
+      <table className="w-full">
         <thead>
-          <tr className="border-b-2 border-ink text-muted">
-            <th className="py-1 pr-2 font-medium">Column</th>
-            <th className="py-1 pr-2 font-medium">Type</th>
-            <th className="py-1 pr-2 text-right font-medium">Missing</th>
-            <th className="py-1 pr-3 text-right font-medium">Unique</th>
-            <th className="py-1 font-medium">Key statistics</th>
+          <tr>
+            <td className="page-spacer" />
           </tr>
         </thead>
+        <tfoot>
+          <tr>
+            <td className="page-spacer" />
+          </tr>
+        </tfoot>
         <tbody>
-          {columns.map((column) => (
-            <tr key={column.name} className="avoid-break border-b border-line-soft align-top even:bg-surface">
-              <td className="break-all py-0.5 pr-2 font-medium text-ink">{column.name}</td>
-              <td className="py-0.5 pr-2 text-ink-soft">{column.type}</td>
-              <td className="py-0.5 pr-2 text-right font-mono">{formatPct(column.missing_pct)}</td>
-              <td className="py-0.5 pr-3 text-right font-mono">{formatNumber(column.unique)}</td>
-              <td className="py-0.5 text-ink-soft">
-                {statRows(column)
-                  .slice(0, 5)
-                  .map(([label, value]) => `${label} ${value}`)
-                  .join(' · ')}
-              </td>
-            </tr>
-          ))}
+          <tr>
+            <td className="align-top">
+              <PageHeading title="Details" subtitle="Every finding, every column, and how to clean the data." />
+              <p className="mt-2 text-[10px] text-faint">
+                Findings come from simple statistical rules: correlation does not imply causation. The original
+                file was not changed; review cleaning steps before running them.
+              </p>
+
+              {groups.length > 0 && (
+                <>
+                  <h3 className="mt-4 mb-2 text-sm font-semibold text-ink">All findings</h3>
+                  {/* Two columns, so short findings don't leave half the page empty. */}
+                  <div className="columns-2 gap-5">
+                    {groups.map((group) => (
+                      <div key={group.label} className="avoid-break mb-3">
+                        <p className="label-mono mb-1 text-accent-dark">{group.label}</p>
+                        <ul className="flex flex-col gap-1">
+                          {group.items.map((insight, index) => (
+                            <li key={index} className="flex gap-1.5 text-[11px] leading-snug text-ink-soft">
+                              <span className={`label-mono mt-px h-fit shrink-0 rounded px-1 ${IMPORTANCE_STYLES[insight.importance]}`}>
+                                {insight.importance[0].toUpperCase()}
+                              </span>
+                              {insight.text}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              <h3 className="avoid-break-after mt-5 mb-2 text-sm font-semibold text-ink">Columns</h3>
+              <table className="w-full text-left text-[11px]">
+                <thead>
+                  <tr className="border-b-2 border-ink text-muted">
+                    <th className="py-1 pr-2 font-medium">Column</th>
+                    <th className="py-1 pr-2 font-medium">Type</th>
+                    <th className="py-1 pr-2 text-right font-medium">Missing</th>
+                    <th className="py-1 pr-3 text-right font-medium">Unique</th>
+                    <th className="py-1 font-medium">Key statistics</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {columns.map((column) => (
+                    <tr key={column.name} className="avoid-break border-b border-line-soft align-top even:bg-surface">
+                      <td className="break-all py-0.5 pr-2 font-medium text-ink">{column.name}</td>
+                      <td className="py-0.5 pr-2 text-ink-soft">{column.type}</td>
+                      <td className="py-0.5 pr-2 text-right font-mono">{formatPct(column.missing_pct)}</td>
+                      <td className="py-0.5 pr-3 text-right font-mono">{formatNumber(column.unique)}</td>
+                      <td className="py-0.5 text-ink-soft">
+                        {statRows(column)
+                          .slice(0, 5)
+                          .map(([label, value]) => `${label} ${value}`)
+                          .join(' · ')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              <h3 className="avoid-break-after mt-5 mb-2 text-sm font-semibold text-ink">Cleaning steps</h3>
+              {cleaning.length === 0 ? (
+                <p className="text-xs text-muted">No cleaning needed.</p>
+              ) : (
+                <ol className="flex flex-col gap-2">
+                  {cleaning.map((item, index) => (
+                    <li key={index} className="avoid-break rounded-md border border-line bg-surface p-2 text-[11px] leading-snug">
+                      <p>
+                        <span className="font-mono font-medium text-accent-dark">{index + 1}.</span>{' '}
+                        <span className="font-medium text-ink">{item.issue}</span>{' '}
+                        <span className="text-ink-soft">{item.suggestion}</span>
+                      </p>
+                      <pre className="mt-1 whitespace-pre-wrap rounded bg-chip px-2 py-1 font-mono text-[10px] text-ink wrap-anywhere">
+                        {item.code}
+                      </pre>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+            </td>
+          </tr>
         </tbody>
       </table>
-
-      <h3 className="avoid-break-after mt-5 mb-2 text-sm font-semibold text-ink">Cleaning steps</h3>
-      {cleaning.length === 0 ? (
-        <p className="text-xs text-muted">No cleaning needed.</p>
-      ) : (
-        <ol className="flex flex-col gap-2">
-          {cleaning.map((item, index) => (
-            <li key={index} className="avoid-break rounded-md border border-line bg-surface p-2 text-[11px] leading-snug">
-              <p>
-                <span className="font-mono font-medium text-accent-dark">{index + 1}.</span>{' '}
-                <span className="font-medium text-ink">{item.issue}</span>{' '}
-                <span className="text-ink-soft">{item.suggestion}</span>
-              </p>
-              <pre className="mt-1 whitespace-pre-wrap rounded bg-chip px-2 py-1 font-mono text-[10px] text-ink wrap-anywhere">
-                {item.code}
-              </pre>
-            </li>
-          ))}
-        </ol>
-      )}
-
     </section>
   )
 }

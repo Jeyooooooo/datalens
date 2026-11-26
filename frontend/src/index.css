@@ -163,15 +163,17 @@ h2 {
 }
 
 /* --- PDF report (components/PrintReport.jsx) ---------------------------------
-   The report is laid out in millimetres for A4 paper (210 x 297 mm, 14 mm margins,
-   so 182 x 269 mm of printable space). On screen it sits off-screen: it still needs a
-   real size so the charts can measure themselves. When printing, everything else on
-   the page is hidden and only the report shows. */
+   The report is laid out in millimetres for A4 paper (210 x 297 mm). The paper itself
+   has no margins: browsers print their header (date, title) and footer (URL, page
+   number) inside the page margins, so with none there's no room for them. The 14 mm
+   of white space is inside the report instead.
+   On screen the report sits off-screen: it still needs a real size so the charts can
+   measure themselves. */
 .print-report {
   position: fixed;
   top: 0;
   left: -10000px;
-  width: 182mm;
+  width: 210mm;
   background: #ffffff; /* the paper itself: boxes inside use the cream surface color */
   color: var(--color-ink);
   font-size: 12px;
@@ -179,19 +181,30 @@ h2 {
   -webkit-print-color-adjust: exact;
 }
 
-/* A fixed one-page sheet (summary, charts). Slightly under 269 mm so rounding never
-   spills a sheet onto an extra blank page. */
+/* A fixed one-page sheet (summary, charts), with the margins as padding. A hair under
+   297 mm so rounding never spills a sheet onto an extra blank page. */
 .print-report .sheet {
   display: flex;
   flex-direction: column;
-  height: 267mm;
+  box-sizing: border-box;
+  height: 296.5mm;
+  padding: 14mm;
   overflow: hidden;
   break-after: page;
 }
 
+/* The details flow over several pages. Side margins are padding; the top and bottom
+   margins are an empty table header and footer, which browsers repeat on every page. */
+.print-report .details {
+  padding: 0 14mm;
+}
+.print-report .page-spacer {
+  height: 14mm;
+}
+
 @page {
   size: A4;
-  margin: 14mm;
+  margin: 0;
 }
 
 @media print {
