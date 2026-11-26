@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { stagger } from '../utils/motion'
 
 /*
  * The general process DataLens runs on every uploaded CSV, shown as a pipeline:
@@ -145,7 +146,7 @@ function StageRail({ active, onSelect }) {
               }`}
             >
               <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 transition-[color,background-color,border-color,scale] duration-300 group-hover:scale-110 ${
                   isActive
                     ? 'border-ink bg-ink text-white ring-4 ring-accent-light'
                     : 'border-line-strong bg-surface text-faint group-hover:border-accent group-hover:text-accent'
@@ -170,7 +171,7 @@ function StageRail({ active, onSelect }) {
 /** The "spec sheet" for one stage: input → output, then what it does. */
 function StageSheet({ stage, index }) {
   return (
-    <div role="tabpanel" className="card p-5 sm:p-6">
+    <div role="tabpanel" className="card animate-fade-in p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="label-mono text-faint">
@@ -183,7 +184,7 @@ function StageSheet({ stage, index }) {
       </div>
 
       {/* Input → output, like the ports on a block in a data-flow diagram */}
-      <div className="mt-5 flex flex-wrap items-center gap-2 font-mono text-xs">
+      <div className="mt-5 flex animate-fade-up flex-wrap items-center gap-2 font-mono text-xs">
         <span className="rounded border border-line bg-chip px-2 py-1 text-ink-soft">
           <span className="text-faint">in:</span> {stage.input}
         </span>
@@ -194,8 +195,12 @@ function StageSheet({ stage, index }) {
       </div>
 
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-        {stage.operations.map((op) => (
-          <li key={op.name} className="rounded-md border border-line-soft bg-canvas/60 p-3">
+        {stage.operations.map((op, opIndex) => (
+          <li
+            key={op.name}
+            style={stagger(opIndex + 1, 70)}
+            className="card-hover animate-fade-up rounded-md border border-line-soft bg-canvas/60 p-3"
+          >
             <p className="font-medium text-ink">{op.name}</p>
             <p className="mt-0.5 text-sm text-muted">{op.detail}</p>
             {op.rule && <p className="mt-2 font-mono text-xs text-accent-dark">{op.rule}</p>}
@@ -225,7 +230,7 @@ export default function DataPipeline() {
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[260px_1fr]">
         <StageRail active={active} onSelect={setActive} />
-        <StageSheet stage={STAGES[active]} index={active} />
+        <StageSheet key={active} stage={STAGES[active]} index={active} />
       </div>
     </section>
   )

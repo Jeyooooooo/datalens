@@ -42,7 +42,7 @@ export default function Faq() {
 
       <div className="card mt-6 divide-y divide-line-soft">
         {faqs.map(({ question, answer }) => (
-          <details key={question} className="group">
+          <details key={question} className="group transition-colors open:bg-canvas/50">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-ink transition-colors hover:text-accent-dark [&::-webkit-details-marker]:hidden">
               {question}
               {/* A plus that rotates into an "x" when the answer is open. */}
@@ -58,7 +58,8 @@ export default function Faq() {
                 <path d="M12 5v14M5 12h14" />
               </svg>
             </summary>
-            <p className="max-w-3xl px-5 pb-5 text-ink-soft">{answer}</p>
+            {/* group-open: the answer slides in each time it's opened */}
+            <p className="max-w-3xl px-5 pb-5 text-ink-soft group-open:animate-fade-up">{answer}</p>
           </details>
         ))}
       </div>

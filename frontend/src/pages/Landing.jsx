@@ -6,7 +6,9 @@ import Faq from '../components/Faq'
 import DataPipeline from '../components/DataPipeline'
 import { AnalysisLoader } from '../components/Loader'
 import ProcessSteps from '../components/ProcessSteps'
+import Reveal from '../components/Reveal'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
+import { stagger } from '../utils/motion'
 
 const SAMPLE_SOURCE = { kind: 'sample' }
 
@@ -30,19 +32,19 @@ export default function Landing() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
       <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-4 animate-fade-up text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl">
             Understand your data{' '}
-            {/* A highlighter-style underline behind the words */}
-            <span className="bg-[linear-gradient(transparent_60%,var(--color-accent-light)_60%)]">
+            {/* A highlighter-style underline that sweeps in behind the words */}
+            <span className="highlight-sweep">
               in seconds
             </span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted">
+          <p className="mt-5 max-w-xl animate-fade-up text-lg text-muted" style={stagger(1, 100)}>
             DataLens turns a CSV file into an automatic analysis: an overview, a profile of every
             column, charts, and insights written in plain English.
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 animate-fade-up" style={stagger(2, 100)}>
             {isLoading ? (
               <div className="max-w-md">
                 <AnalysisLoader status={status} />
@@ -51,14 +53,15 @@ export default function Landing() {
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/upload"
-                  className="rounded-lg bg-ink px-6 py-3 text-center font-medium text-white shadow-card transition-colors hover:bg-accent"
+                  className="press group rounded-lg bg-ink px-6 py-3 text-center font-medium text-white shadow-card transition-colors hover:bg-accent"
                 >
-                  Upload your data →
+                  Upload your data{' '}
+                  <span className="inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                 </Link>
                 <button
                   type="button"
                   onClick={() => run(analyzeSample, SAMPLE_SOURCE)}
-                  className="rounded-lg border border-line-strong bg-surface px-6 py-3 font-medium text-ink-soft shadow-card transition-colors hover:border-accent hover:text-accent-dark"
+                  className="press rounded-lg border border-line-strong bg-surface px-6 py-3 font-medium text-ink-soft shadow-card transition-colors hover:border-accent hover:text-accent-dark"
                 >
                   Try sample data
                 </button>
@@ -66,31 +69,38 @@ export default function Landing() {
             )}
           </div>
           {error && (
-            <div className="mt-6 max-w-lg">
+            <div className="mt-6 max-w-lg animate-fade-up">
               <ErrorMessage message={error} actionLabel="Try again" onAction={() => run(analyzeSample, SAMPLE_SOURCE)} />
             </div>
           )}
-          <p className="label-mono mt-6 text-faint">No sign-up · Data is deleted after 30 minutes</p>
+          <p className="label-mono mt-6 animate-fade-in text-faint" style={stagger(4, 100)}>No sign-up · Data is deleted after 30 minutes</p>
         </div>
 
         <ExampleOutput />
       </section>
 
-      <ul className="mt-16 flex flex-wrap gap-2">
+      <Reveal as="ul" className="mt-16 flex flex-wrap gap-2">
         {features.map((feature) => (
-          <li key={feature} className="label-mono rounded-full border border-line bg-surface/80 px-3 py-1.5 text-ink-soft">
+          <li
+            key={feature}
+            className="label-mono cursor-default rounded-full border border-line bg-surface/80 px-3 py-1.5 text-ink-soft transition-colors hover:border-accent hover:text-accent-dark"
+          >
             {feature}
           </li>
         ))}
-      </ul>
+      </Reveal>
 
-      <section className="mt-6" aria-label="How it works">
+      <Reveal as="section" className="mt-6" aria-label="How it works">
         <ProcessSteps steps={steps} />
-      </section>
+      </Reveal>
 
-      <DataPipeline />
+      <Reveal>
+        <DataPipeline />
+      </Reveal>
 
-      <Faq />
+      <Reveal>
+        <Faq />
+      </Reveal>
     </div>
   )
 }
@@ -101,7 +111,7 @@ const EXAMPLE_BARS = [100, 29, 7, 2, 1, 0.5, 0.5, 0.5, 0.5, 0.5]
 /** A static preview of what an analysis looks like, built from the sample dataset. */
 function ExampleOutput() {
   return (
-    <figure className="card relative p-5" aria-label="Example of an analysis">
+    <figure className="card card-hover relative animate-fade-up p-5" style={stagger(2, 100)} aria-label="Example of an analysis">
       <span className="label-mono absolute -top-2.5 left-4 rounded bg-ink px-2 py-0.5 text-white">
         Example output
       </span>
@@ -126,16 +136,20 @@ function ExampleOutput() {
       <p className="text-xs font-medium text-ink-soft">Distribution of Usage_Minutes</p>
       <div className="mt-2 flex h-20 items-end gap-1 border-b border-line" aria-hidden="true">
         {EXAMPLE_BARS.map((height, index) => (
-          <div key={index} className="flex-1 rounded-t-sm bg-accent" style={{ height: `${Math.max(height, 2)}%` }} />
+          <div
+            key={index}
+            className="flex-1 origin-bottom animate-grow rounded-t-sm bg-accent"
+            style={{ height: `${Math.max(height, 2)}%`, animationDelay: `${400 + index * 50}ms` }}
+          />
         ))}
       </div>
 
       <ul className="mt-4 flex flex-col gap-2 text-sm">
-        <li className="flex items-start gap-2">
+        <li className="flex animate-fade-up items-start gap-2" style={{ animationDelay: '900ms' }}>
           <span className="label-mono mt-0.5 shrink-0 rounded bg-accent px-1.5 py-0.5 text-white">High</span>
           <span className="text-ink-soft">Usage_Minutes and Times_Opened have a strong positive correlation (r = 0.85).</span>
         </li>
-        <li className="flex items-start gap-2">
+        <li className="flex animate-fade-up items-start gap-2" style={{ animationDelay: '1050ms' }}>
           <span className="label-mono mt-0.5 shrink-0 rounded bg-accent-light px-1.5 py-0.5 text-accent-dark">Med</span>
           <span className="text-ink-soft">Saturday has the highest average Usage_Minutes, 19% above other days.</span>
         </li>

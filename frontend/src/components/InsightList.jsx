@@ -1,3 +1,5 @@
+import { stagger } from '../utils/motion'
+
 const CATEGORY_LABELS = {
   data_quality: 'Data quality',
   distribution: 'Distribution',
@@ -51,7 +53,7 @@ function Items({ insights }) {
   return (
     <ul className="flex flex-col gap-2">
       {insights.map((insight, index) => (
-        <li key={index} className="flex items-start gap-3 card p-3">
+        <li key={index} className="card card-hover flex animate-fade-up items-start gap-3 p-3" style={stagger(index)}>
           <span className={`label-mono mt-0.5 w-16 shrink-0 rounded px-1.5 py-0.5 text-center ${IMPORTANCE_STYLES[insight.importance]}`}>
             {insight.importance}
           </span>

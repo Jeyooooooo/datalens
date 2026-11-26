@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Link, Route, Routes } from 'react-router'
+import { Link, Route, Routes, useLocation } from 'react-router'
 import Header from './components/Header'
 import Loader from './components/Loader'
 import About from './pages/About'
@@ -11,18 +11,23 @@ import Upload from './pages/Upload'
 const Analysis = lazy(() => import('./pages/Analysis'))
 
 export default function App() {
+  // Keyed by the path, so each new page fades in (tab changes within a page don't).
+  const { pathname } = useLocation()
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
         <Suspense fallback={<Loader />}>
-          <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/upload" element={<Upload />} />
-            <Route path="/analysis" element={<Analysis />} />
-            <Route path="/about" element={<About />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <div key={pathname} className="animate-fade-up">
+            <Routes>
+              <Route path="/" element={<Landing />} />
+              <Route path="/upload" element={<Upload />} />
+              <Route path="/analysis" element={<Analysis />} />
+              <Route path="/about" element={<About />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </div>
         </Suspense>
       </main>
     </div>

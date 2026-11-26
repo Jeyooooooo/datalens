@@ -58,7 +58,7 @@ export default function Header() {
               className={({ isActive }) =>
                 `group flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-medium transition-all ${
                   isActive
-                    ? 'bg-surface text-ink shadow-card ring-1 ring-line'
+                    ? 'bg-surface text-ink shadow-card ring-1 ring-line animate-pop'
                     : 'text-muted hover:bg-surface/60 hover:text-ink'
                 }`
               }
@@ -73,7 +73,7 @@ export default function Header() {
                     strokeWidth="1.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className={`h-4 w-4 shrink-0 transition-colors ${
+                    className={`h-4 w-4 shrink-0 transition-[color,translate] duration-200 group-hover:-translate-y-0.5 ${
                       isActive ? 'text-accent' : 'text-faint group-hover:text-accent'
                     }`}
                   >

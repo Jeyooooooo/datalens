@@ -5,9 +5,9 @@ import LineChartView from './charts/LineChartView'
 import TypeBadge from './TypeBadge'
 
 /** One column's profile: type, missing/unique counts, stats and its chart. */
-export default function ColumnCard({ column }) {
+export default function ColumnCard({ column, style }) {
   return (
-    <article className="flex flex-col gap-3 card p-4">
+    <article className="card card-hover flex animate-fade-up flex-col gap-3 p-4" style={style}>
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="break-all font-semibold text-ink">{column.name}</h3>
         <TypeBadge type={column.type} />

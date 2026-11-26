@@ -31,6 +31,33 @@
 
   /* A small, hard offset shadow gives cards some depth without blur */
   --shadow-card: 3px 3px 0 0 rgb(15 31 46 / 0.06);
+  --shadow-card-lift: 5px 5px 0 0 rgb(15 138 115 / 0.14);
+
+  /* Animations, used as classes: animate-fade-up, animate-fade-in, animate-pop, animate-grow.
+     Stagger a list by giving each item an animation-delay (see utils/motion.js). */
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-pop: pop 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-grow: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  /* For pop-up menus: grows slightly from the top. */
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  /* For bars: grows up from the baseline. */
+  @keyframes grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
 }
 
 body {
@@ -63,14 +90,68 @@ body {
   }
 }
 
+@keyframes highlight-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
 @keyframes flow-down {
   to {
     background-position: 0 12px;
   }
 }
 
+@layer components {
+  /* Cards that react to the pointer: lift a little and cast an accent shadow. */
+  .card-hover {
+    @apply transition-[translate,box-shadow,border-color] duration-200;
+  }
+  .card-hover:hover {
+    @apply -translate-y-0.5 border-line-strong shadow-card-lift;
+  }
+  /* Press feedback for buttons. */
+  .press {
+    @apply transition-transform active:scale-[0.97];
+  }
+  /* A highlighter stroke that sweeps in behind text (the landing headline). */
+  .highlight-sweep {
+    background-image: linear-gradient(transparent 60%, var(--color-accent-light) 60%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    animation: highlight-sweep 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both;
+  }
+  /* Scroll reveal (see components/Reveal.jsx): hidden until it scrolls into view. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect the "reduce motion" system setting: show everything, skip the movement. */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-spin {
+    animation-duration: 1s !important; /* keep loading spinners turning */
+    animation-iteration-count: infinite !important;
+  }
   .flow-line {
     animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

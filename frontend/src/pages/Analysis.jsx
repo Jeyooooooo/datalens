@@ -43,13 +43,13 @@ export default function Analysis() {
             onClick={() =>
               downloadFile(`${baseName(analysis.filename)}_report.md`, markdownReport(analysis), 'text/markdown')
             }
-            className="rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink-soft hover:bg-chip"
+            className="rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-chip press"
           >
             Download report
           </button>
           <Link
             to="/upload"
-            className="rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink-soft hover:bg-chip"
+            className="rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-chip press"
           >
             Analyze another file
           </Link>
@@ -64,7 +64,7 @@ export default function Analysis() {
             role="tab"
             aria-selected={tab.id === active.id}
             onClick={() => openTab(tab.id)}
-            className={`-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${
+            className={`-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition-colors duration-200 ${
               tab.id === active.id
                 ? 'border-accent text-accent-dark'
                 : 'border-transparent text-muted hover:text-ink-soft'
@@ -75,7 +75,8 @@ export default function Analysis() {
         ))}
       </div>
 
-      <div role="tabpanel" className="py-6">
+      {/* key on the tab: switching tabs replays the fade-in. */}
+      <div key={active.id} role="tabpanel" className="animate-fade-in py-6">
         {/* key: re-analyzing gives a new dataset ID, which reloads the tab from scratch. */}
         <active.Component key={analysis.dataset_id} analysis={analysis} openTab={openTab} />
       </div>

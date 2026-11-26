@@ -2,6 +2,7 @@ import InsightList from '../../components/InsightList'
 import StatCard from '../../components/StatCard'
 import TypeBadge from '../../components/TypeBadge'
 import { formatNumber, formatPct } from '../../utils/format'
+import { stagger } from '../../utils/motion'
 import PreviewSection from './PreviewSection'
 
 const TYPE_ORDER = ['numeric', 'categorical', 'datetime', 'boolean', 'text']
@@ -12,14 +13,16 @@ export default function OverviewTab({ analysis, openTab }) {
   return (
     <div className="flex flex-col gap-8">
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Rows" value={formatNumber(overview.rows)} />
-        <StatCard label="Columns" value={formatNumber(overview.columns)} />
+        <StatCard label="Rows" value={formatNumber(overview.rows)} style={stagger(0, 80)} />
+        <StatCard label="Columns" value={formatNumber(overview.columns)} style={stagger(1, 80)} />
         <StatCard
+          style={stagger(2, 80)}
           label="Missing cells"
           value={formatNumber(overview.missing_cells)}
           note={`${formatPct(overview.missing_pct)} of all cells`}
         />
         <StatCard
+          style={stagger(3, 80)}
           label="Duplicate rows"
           value={formatNumber(overview.duplicate_rows)}
           note={overview.duplicate_rows ? 'Exact copies of another row' : 'No exact duplicates'}
@@ -37,8 +40,12 @@ export default function OverviewTab({ analysis, openTab }) {
             ))}
           </div>
           <ul className="divide-y divide-line-soft card">
-            {columns.map((column) => (
-              <li key={column.name} className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
+            {columns.map((column, index) => (
+              <li
+                key={column.name}
+                style={stagger(index, 35, 15)}
+                className="flex animate-fade-in items-center justify-between gap-3 px-4 py-2 text-sm transition-colors hover:bg-canvas/70"
+              >
                 <span className="truncate font-medium text-ink-soft">{column.name}</span>
                 <span className="flex shrink-0 items-center gap-3">
                   {column.missing > 0 && (
