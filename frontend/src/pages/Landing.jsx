@@ -32,10 +32,6 @@ export default function Landing() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
       <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="label-mono inline-flex animate-fade-in items-center gap-2 rounded-full border border-dashed border-line-strong bg-surface/70 px-3 py-1 text-accent-dark">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Automatic CSV analysis
-          </p>
           <h1 className="mt-5 animate-fade-up text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
             Understand your data{' '}
             {/* A highlighter-style underline that sweeps in behind the words */}
