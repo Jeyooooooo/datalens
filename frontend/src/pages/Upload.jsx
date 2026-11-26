@@ -7,6 +7,8 @@ import Dropzone from '../components/Dropzone'
 import ErrorMessage from '../components/ErrorMessage'
 import { AnalysisLoader } from '../components/Loader'
 import Notice from '../components/Notice'
+import SampleGallery from '../components/SampleGallery'
+import { DEFAULT_SAMPLE, sampleSource } from '../data/samples'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
 import { formatNumber } from '../utils/format'
 
@@ -34,6 +36,7 @@ export default function Upload() {
   const [preview, setPreview] = useState(null)
   const [fileError, setFileError] = useState(null)
   const { run, status, error, isLoading } = useRunAnalysis()
+  const runSample = (id) => run(() => analyzeSample(id), sampleSource(id))
   // Set when the Analysis page redirected here because there was nothing to show yet.
   const redirectedFromAnalysis = useLocation().state?.noAnalysis === true
 
@@ -80,7 +83,7 @@ export default function Upload() {
           or{' '}
           <button
             type="button"
-            onClick={() => run(analyzeSample, { kind: 'sample' })}
+            onClick={() => runSample(DEFAULT_SAMPLE)}
             className="font-medium text-accent-dark underline hover:no-underline"
           >
             try the sample data
@@ -89,9 +92,16 @@ export default function Upload() {
         </Notice>
       )}
 
-      {!file && <Dropzone onFile={handleFile} onError={setFileError} />}
+      {!file && (
+        <div>
+          <Dropzone onFile={handleFile} onError={setFileError} />
+          <PrivacyNote />
+        </div>
+      )}
       <ErrorMessage message={fileError} />
       <ErrorMessage message={error} />
+
+      {!file && <SampleGallery onPick={runSample} />}
 
       {file && (
         <section className="flex flex-col gap-4">
@@ -133,5 +143,31 @@ export default function Upload() {
         </section>
       )}
     </div>
+  )
+}
+
+/** A short reminder, right by the upload box, about what data to upload. */
+function PrivacyNote() {
+  return (
+    <p className="mt-3 flex items-start gap-2 text-sm text-muted">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+      >
+        <rect x="5" y="11" width="14" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </svg>
+      <span>
+        <span className="font-medium text-ink-soft">Please use public or anonymized data.</span> Don’t upload
+        personal or confidential information. Files are kept in memory for 30 minutes, then deleted, and
+        are never saved to disk.
+      </span>
+    </p>
   )
 }

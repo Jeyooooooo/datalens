@@ -30,7 +30,8 @@ a profile of every column, charts, and insights written in plain English, such a
   capitalization, missing values and outliers. Each suggestion comes with the pandas code that
   applies it, and you can download them all as one Python script.
 - **Export:** download a Markdown report, or the insights as CSV.
-- **Sample dataset** to try the app without uploading anything.
+- **Four sample datasets** (screen time, online store sales, tropical weather, student
+  performance) to try the app without uploading anything.
 
 | Insights | Explore |
 |---|---|
@@ -136,7 +137,7 @@ pytest
 |---|---|---|
 | GET | `/api/health` | Health check, also used to wake the server |
 | POST | `/api/analyze` | Upload a CSV (form field `file`) and get the full analysis |
-| GET | `/api/sample` | The same analysis, run on the built-in sample dataset |
+| GET | `/api/sample?name=…` | The same analysis on a built-in sample: `screentime` (default), `sales`, `weather` or `students` |
 | POST | `/api/explore` | Chart data for chosen columns, aggregation and chart type |
 | POST | `/api/rows` | A range of rows (up to 100) as they appear in the file, for the preview |
 | POST | `/api/anomalies` | Unusual rows found by an Isolation Forest |
@@ -148,7 +149,12 @@ pytest
 - Type detection is automatic and can be wrong, for example ID numbers detected as numeric.
 - Insights come from simple rules, not a statistical review. Correlation is not causation.
 - Forecasts follow a straight-line trend and ignore seasonality, so treat them as rough estimates.
-- The sample dataset is synthetic and was generated for this project.
+- Uploads go to a server, so the app isn't suitable for personal or confidential data. Use
+  public or anonymized data. (Running the analysis entirely in the browser, for example with
+  Pyodide, would remove this limitation.)
+- The sample datasets are synthetic and were generated for this project. The newer ones come
+  from `backend/scripts/make_samples.py`, which uses a fixed random seed, so they can be rebuilt
+  exactly with `python scripts/make_samples.py`.
 
 ## Roadmap
 

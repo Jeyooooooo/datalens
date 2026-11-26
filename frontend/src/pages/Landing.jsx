@@ -7,10 +7,10 @@ import DataPipeline from '../components/DataPipeline'
 import { AnalysisLoader } from '../components/Loader'
 import ProcessSteps from '../components/ProcessSteps'
 import Reveal from '../components/Reveal'
+import { DEFAULT_SAMPLE, sampleSource } from '../data/samples'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
 import { stagger } from '../utils/motion'
 
-const SAMPLE_SOURCE = { kind: 'sample' }
 
 const steps = [
   { title: 'Upload a CSV', text: 'Drag in any CSV file up to 5 MB. Nothing is stored permanently.' },
@@ -22,6 +22,7 @@ const features = ['Column profiles', 'Plain-English insights', 'Trends & forecas
 
 export default function Landing() {
   const { run, status, error, isLoading } = useRunAnalysis()
+  const tryDefaultSample = () => run(() => analyzeSample(DEFAULT_SAMPLE), sampleSource(DEFAULT_SAMPLE))
 
   // Quietly wake the server so it's ready by the time the user uploads.
   useEffect(() => {
@@ -60,7 +61,7 @@ export default function Landing() {
                 </Link>
                 <button
                   type="button"
-                  onClick={() => run(analyzeSample, SAMPLE_SOURCE)}
+                  onClick={tryDefaultSample}
                   className="press rounded-lg border border-line-strong bg-surface px-6 py-3 font-medium text-ink-soft shadow-card transition-colors hover:border-accent hover:text-accent-dark"
                 >
                   Try sample data
@@ -70,7 +71,7 @@ export default function Landing() {
           </div>
           {error && (
             <div className="mt-6 max-w-lg animate-fade-up">
-              <ErrorMessage message={error} actionLabel="Try again" onAction={() => run(analyzeSample, SAMPLE_SOURCE)} />
+              <ErrorMessage message={error} actionLabel="Try again" onAction={tryDefaultSample} />
             </div>
           )}
           <p className="label-mono mt-6 animate-fade-in text-faint" style={stagger(4, 100)}>No sign-up · Data is deleted after 30 minutes</p>

@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import pandas as pd
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 
 from app.config import Settings, get_settings
 from app.schemas import (
@@ -36,7 +36,15 @@ from app.services.store import DatasetStore, StoredDataset, get_store
 
 router = APIRouter(prefix="/api")
 
-SAMPLE_FILE = Path(__file__).parent.parent / "sample_data" / "screentime_sample.csv"
+SAMPLE_DIR = Path(__file__).parent.parent / "sample_data"
+# Built-in sample datasets (all synthetic; see scripts/make_samples.py), by name.
+SAMPLES = {
+    "screentime": "screentime_sample.csv",
+    "sales": "sales_sample.csv",
+    "weather": "weather_sample.csv",
+    "students": "students_sample.csv",
+}
+DEFAULT_SAMPLE = "screentime"
 
 
 def run_analysis(df: pd.DataFrame, filename: str, store: DatasetStore) -> AnalyzeResponse:
@@ -92,11 +100,20 @@ def analyze(
 
 
 @router.get("/sample", response_model=AnalyzeResponse)
-def sample(store: DatasetStore = Depends(get_store)) -> AnalyzeResponse:
-    """Run the same analysis on the built-in screen-time dataset."""
-    content = SAMPLE_FILE.read_bytes()
-    df = load_csv(content, SAMPLE_FILE.name, max_bytes=len(content))
-    return run_analysis(df, SAMPLE_FILE.name, store)
+def sample(
+    name: str = Query(DEFAULT_SAMPLE, description=f"One of: {', '.join(SAMPLES)}"),
+    store: DatasetStore = Depends(get_store),
+) -> AnalyzeResponse:
+    """Run the same analysis on one of the built-in sample datasets."""
+    filename = SAMPLES.get(name)
+    if filename is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"There's no sample dataset called '{name}'. Choose one of: {', '.join(SAMPLES)}.",
+        )
+    content = (SAMPLE_DIR / filename).read_bytes()
+    df = load_csv(content, filename, max_bytes=len(content))
+    return run_analysis(df, filename, store)
 
 
 @router.post("/explore", response_model=ExploreResponse)

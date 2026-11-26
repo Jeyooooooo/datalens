@@ -7,7 +7,7 @@ const faqs = [
   {
     question: 'Is my data private?',
     answer:
-      'Your file is kept in the server’s memory only while you explore it, and is deleted after 30 minutes. It is never written to disk or a database, and there are no accounts.',
+      'Your file is kept in the server’s memory only while you explore it, and is deleted after 30 minutes. It is never written to disk or a database, and there are no accounts. Even so, please use public or anonymized data, not personal or confidential files. No data handy? Try one of the four sample datasets on the Upload page.',
   },
   {
     question: 'How are the insights generated?',

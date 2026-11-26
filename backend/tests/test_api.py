@@ -2,6 +2,8 @@
 
 import uuid
 
+import pytest
+
 from app.config import Settings, get_settings
 from app.main import app
 from app.services.store import dataset_store
@@ -106,6 +108,29 @@ def test_sample_endpoint(client):
     assert body["has_datetime"] is True
     assert 0 < len(body["insights"]) <= 15
     assert dataset_store.get(body["dataset_id"]) is not None
+
+
+@pytest.mark.parametrize(
+    ("name", "filename", "has_datetime"),
+    [
+        ("screentime", "screentime_sample.csv", True),
+        ("sales", "sales_sample.csv", True),
+        ("weather", "weather_sample.csv", True),
+        ("students", "students_sample.csv", False),
+    ],
+)
+def test_named_sample_datasets(client, name, filename, has_datetime):
+    body = client.get("/api/sample", params={"name": name}).json()
+    assert body["filename"] == filename
+    assert body["has_datetime"] is has_datetime
+    assert body["insights"], "each sample should produce at least one insight"
+    assert body["cleaning"], "each sample has deliberate problems to clean"
+
+
+def test_unknown_sample_returns_404(client):
+    response = client.get("/api/sample", params={"name": "nope"})
+    assert response.status_code == 404
+    assert "sales" in response.json()["detail"]
 
 
 def test_explore_on_uploaded_dataset(client):

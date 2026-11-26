@@ -18,7 +18,7 @@ export function useReanalyze() {
     setRunning(true)
     setError(null)
     try {
-      const result = source.kind === 'sample' ? await analyzeSample() : await analyzeFile(source.file)
+      const result = source.kind === 'sample' ? await analyzeSample(source.name) : await analyzeFile(source.file)
       // A new analysis gets a new dataset ID; the open tab reloads with it.
       setAnalysis(result, source)
     } catch (err) {

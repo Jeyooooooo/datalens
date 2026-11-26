@@ -43,9 +43,9 @@ export function analyzeFile(file) {
   return request('/api/analyze', { method: 'POST', body: formData })
 }
 
-/** Run the analysis on the built-in sample dataset. */
-export function analyzeSample() {
-  return request('/api/sample')
+/** Run the analysis on a built-in sample dataset (see src/data/samples.js). */
+export function analyzeSample(name = 'screentime') {
+  return request(`/api/sample?name=${encodeURIComponent(name)}`)
 }
 
 /**
