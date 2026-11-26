@@ -1,10 +1,12 @@
 import Papa from 'papaparse'
 import { useState } from 'react'
-import { analyzeFile } from '../api/client'
+import { useLocation } from 'react-router'
+import { analyzeFile, analyzeSample } from '../api/client'
 import DataPreview from '../components/DataPreview'
 import Dropzone from '../components/Dropzone'
 import ErrorMessage from '../components/ErrorMessage'
 import { AnalysisLoader } from '../components/Loader'
+import Notice from '../components/Notice'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
 import { formatNumber } from '../utils/format'
 
@@ -32,6 +34,8 @@ export default function Upload() {
   const [preview, setPreview] = useState(null)
   const [fileError, setFileError] = useState(null)
   const { run, status, error, isLoading } = useRunAnalysis()
+  // Set when the Analysis page redirected here because there was nothing to show yet.
+  const redirectedFromAnalysis = useLocation().state?.noAnalysis === true
 
   async function handleFile(newFile) {
     setFile(newFile)
@@ -69,6 +73,21 @@ export default function Upload() {
         <h1 className="text-2xl font-bold text-ink">Upload your data</h1>
         <p className="mt-1 text-muted">Choose a CSV file to preview it, then run the analysis.</p>
       </div>
+
+      {redirectedFromAnalysis && !file && (
+        <Notice>
+          <span className="font-medium text-ink">There's no analysis yet.</span> Upload a CSV file below,
+          or{' '}
+          <button
+            type="button"
+            onClick={() => run(analyzeSample, { kind: 'sample' })}
+            className="font-medium text-accent-dark underline hover:no-underline"
+          >
+            try the sample data
+          </button>
+          , to see the Analysis page.
+        </Notice>
+      )}
 
       {!file && <Dropzone onFile={handleFile} onError={setFileError} />}
       <ErrorMessage message={fileError} />

@@ -24,7 +24,9 @@ export default function Analysis() {
   // The current tab lives in the URL (?tab=columns) so a refresh keeps it.
   const [searchParams, setSearchParams] = useSearchParams()
 
-  if (!analysis) return <Navigate to="/upload" replace />
+  // No analysis yet (e.g. a new tab or device): send the user to Upload, and tell
+  // the Upload page why, so the redirect doesn't look like a broken link.
+  if (!analysis) return <Navigate to="/upload" replace state={{ noAnalysis: true }} />
 
   const tabs = TABS.filter((tab) => !tab.needsDates || analysis.has_datetime)
   const active = tabs.find((tab) => tab.id === searchParams.get('tab')) ?? tabs[0]
