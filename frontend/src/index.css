@@ -162,6 +162,63 @@ h2 {
   }
 }
 
+/* --- PDF report (components/PrintReport.jsx) ---------------------------------
+   The report is laid out in millimetres for A4 paper (210 x 297 mm, 14 mm margins,
+   so 182 x 269 mm of printable space). On screen it sits off-screen: it still needs a
+   real size so the charts can measure themselves. When printing, everything else on
+   the page is hidden and only the report shows. */
+.print-report {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 182mm;
+  background: #ffffff; /* the paper itself: boxes inside use the cream surface color */
+  color: var(--color-ink);
+  font-size: 12px;
+  print-color-adjust: exact; /* keep badge and chart colors in the PDF */
+  -webkit-print-color-adjust: exact;
+}
+
+/* A fixed one-page sheet (summary, charts). Slightly under 269 mm so rounding never
+   spills a sheet onto an extra blank page. */
+.print-report .sheet {
+  display: flex;
+  flex-direction: column;
+  height: 267mm;
+  overflow: hidden;
+  break-after: page;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  /* Hide everything except the report: the app, and anything a browser extension or
+     library adds to the page (those can be wider than the paper, which makes the
+     browser shrink the whole report onto one tiny page). */
+  body > *:not(.print-report) {
+    display: none !important;
+  }
+  html,
+  body {
+    width: auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .print-report {
+    position: static;
+  }
+  .avoid-break {
+    break-inside: avoid;
+  }
+  .avoid-break-after {
+    break-after: avoid;
+  }
+}
+
 /* Respect the "reduce motion" system setting: show everything, skip the movement. */
 @media (prefers-reduced-motion: reduce) {
   *,

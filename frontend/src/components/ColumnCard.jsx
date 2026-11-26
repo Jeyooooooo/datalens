@@ -1,3 +1,4 @@
+import { statRows } from '../utils/columnStats'
 import { formatDate, formatDateShort, formatNumber, formatPct } from '../utils/format'
 import BarChartView from './charts/BarChartView'
 import ChartCard from './charts/ChartCard'
@@ -33,33 +34,6 @@ function Stat({ label, value }) {
       <dd className="font-medium font-mono tabular-nums text-ink-soft">{value}</dd>
     </div>
   )
-}
-
-/** The type-specific stats to show, as [label, value] pairs. */
-function statRows({ type, stats }) {
-  if (type === 'numeric') {
-    return [
-      ['Mean', formatNumber(stats.mean)],
-      ['Median', formatNumber(stats.median)],
-      ['Std dev', formatNumber(stats.std)],
-      ['Min', formatNumber(stats.min)],
-      ['Max', formatNumber(stats.max)],
-      ['Skew', formatNumber(stats.skew)],
-      ['Outliers', formatNumber(stats.outliers)],
-    ]
-  }
-  if (type === 'categorical' || type === 'boolean') {
-    const top = stats.top_values?.[0]
-    return top ? [['Most common', `${top.value} (${formatPct(top.pct)})`]] : []
-  }
-  if (type === 'datetime') {
-    return [
-      ['From', formatDate(stats.min_date)],
-      ['To', formatDate(stats.max_date)],
-      ['Range', `${formatNumber(stats.range_days)} days`],
-    ]
-  }
-  return [['Avg length', `${formatNumber(stats.avg_length)} characters`]]
 }
 
 function ColumnChart({ column }) {

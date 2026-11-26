@@ -29,7 +29,8 @@ a profile of every column, charts, and insights written in plain English, such a
 - **Cleaning suggestions:** duplicates, numbers stored as text, mixed date formats, inconsistent
   capitalization, missing values and outliers. Each suggestion comes with the pandas code that
   applies it, and you can download them all as one Python script.
-- **Export:** download a Markdown report, or the insights as CSV.
+- **Export:** a PDF report (overview, key insights, charts, column summary and cleaning steps),
+  made with the browser's "Save as PDF" so charts stay sharp, or the insights as CSV.
 - **Four sample datasets** (screen time, online store sales, tropical weather, student
   performance) to try the app without uploading anything.
 

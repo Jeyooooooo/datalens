@@ -37,6 +37,7 @@ export default function BarChartView({
   formatX = String,
   formatXTick = formatX, // x-axis labels; can be shorter than the tooltip text
   height,
+  animate = ANIMATE, // false for printing, so the PDF never catches a half-drawn chart
 }) {
   const horizontal = orientation === 'horizontal'
   const wholeNumbers = allIntegers(data, yKey) // avoid ticks like "0.5 rows"
@@ -72,7 +73,7 @@ export default function BarChartView({
             label={{ value: xLabel, angle: -90, position: 'insideLeft', ...AXIS_LABEL }}
           />
           {tooltip}
-          <Bar dataKey={yKey} fill={ACCENT} radius={BAR_RADIUS_RIGHT} maxBarSize={MAX_BAR_SIZE} animationDuration={ANIMATION_MS} isAnimationActive={ANIMATE} />
+          <Bar dataKey={yKey} fill={ACCENT} radius={BAR_RADIUS_RIGHT} maxBarSize={MAX_BAR_SIZE} animationDuration={ANIMATION_MS} isAnimationActive={animate} />
         </BarChart>
       </ResponsiveContainer>
     )
@@ -80,7 +81,7 @@ export default function BarChartView({
 
   return (
     <ResponsiveContainer width="100%" height={chartHeight}>
-      <BarChart data={data} margin={{ top: 4, right: 8, bottom: 24, left: 8 }} barCategoryGap={2}>
+      <BarChart data={data} margin={{ top: 4, right: 20, bottom: 24, left: 8 }} barCategoryGap={2}>
         <CartesianGrid vertical={false} stroke={GRID} />
         <XAxis
           dataKey={xKey}
@@ -101,7 +102,7 @@ export default function BarChartView({
           label={{ value: yLabel, angle: -90, position: 'insideLeft', ...AXIS_LABEL }}
         />
         {tooltip}
-        <Bar dataKey={yKey} fill={ACCENT} radius={BAR_RADIUS_UP} maxBarSize={MAX_BAR_SIZE * 2} animationDuration={ANIMATION_MS} isAnimationActive={ANIMATE} />
+        <Bar dataKey={yKey} fill={ACCENT} radius={BAR_RADIUS_UP} maxBarSize={MAX_BAR_SIZE * 2} animationDuration={ANIMATION_MS} isAnimationActive={animate} />
       </BarChart>
     </ResponsiveContainer>
   )

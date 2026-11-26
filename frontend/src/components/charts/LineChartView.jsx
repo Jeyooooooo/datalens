@@ -17,6 +17,7 @@ export default function LineChartView({
   formatXTick = formatX, // x-axis labels; can be shorter than the tooltip text
   height = 260,
   variant = 'line',
+  animate = ANIMATE, // false for printing, so the PDF never catches a half-drawn chart
 }) {
   const series = {
     type: 'monotone',
@@ -26,7 +27,7 @@ export default function LineChartView({
     activeDot: { r: 5, fill: ACCENT, stroke: SURFACE, strokeWidth: 2 },
     connectNulls: true,
     animationDuration: ANIMATION_MS,
-    isAnimationActive: ANIMATE,
+    isAnimationActive: animate,
   }
 
   return (

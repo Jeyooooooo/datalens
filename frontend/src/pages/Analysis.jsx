@@ -1,6 +1,7 @@
+import { useCallback, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
+import PrintReport from '../components/PrintReport'
 import { useDataset } from '../context/DatasetContext'
-import { baseName, downloadFile, markdownReport } from '../utils/exportReport'
 import AnomaliesTab from './analysis/AnomaliesTab'
 import CleaningTab from './analysis/CleaningTab'
 import ColumnsTab from './analysis/ColumnsTab'
@@ -23,6 +24,9 @@ export default function Analysis() {
   const { analysis } = useDataset()
   // The current tab lives in the URL (?tab=columns) so a refresh keeps it.
   const [searchParams, setSearchParams] = useSearchParams()
+  // While true, the PDF report is rendered and the print dialog opens.
+  const [printing, setPrinting] = useState(false)
+  const stopPrinting = useCallback(() => setPrinting(false), [])
 
   // No analysis yet (e.g. a new tab or device): send the user to Upload, and tell
   // the Upload page why, so the redirect doesn't look like a broken link.
@@ -42,12 +46,12 @@ export default function Analysis() {
         <div className="flex gap-2 self-start sm:self-auto">
           <button
             type="button"
-            onClick={() =>
-              downloadFile(`${baseName(analysis.filename)}_report.md`, markdownReport(analysis), 'text/markdown')
-            }
-            className="rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-chip press"
+            onClick={() => setPrinting(true)}
+            disabled={printing}
+            title="Opens your browser's print dialog: choose “Save as PDF”"
+            className="press rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-chip disabled:cursor-wait disabled:opacity-60"
           >
-            Download report
+            {printing ? 'Preparing PDF…' : 'Download PDF report'}
           </button>
           <Link
             to="/upload"
@@ -82,6 +86,7 @@ export default function Analysis() {
         {/* key: re-analyzing gives a new dataset ID, which reloads the tab from scratch. */}
         <active.Component key={analysis.dataset_id} analysis={analysis} openTab={openTab} />
       </div>
+      {printing && <PrintReport analysis={analysis} onDone={stopPrinting} />}
     </div>
   )
 }
