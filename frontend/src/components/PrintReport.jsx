@@ -77,6 +77,34 @@ function escapeHtml(text) {
 }
 
 /**
+ * The app's CSS as <style> tags holding the actual rules. In the production build the
+ * CSS lives in a file (<link href="/assets/index-….css">); copying the rules instead of
+ * the link means the iframe is styled immediately, with nothing left to download.
+ * Stylesheets from other sites (Google Fonts) can't be read, so they're linked instead.
+ */
+function collectStyles() {
+  return [...document.styleSheets]
+    .map((sheet) => {
+      try {
+        return `<style>${[...sheet.cssRules].map((rule) => rule.cssText).join('\n')}</style>`
+      } catch {
+        return sheet.href ? `<link rel="stylesheet" href="${escapeHtml(sheet.href)}">` : ''
+      }
+    })
+    .join('\n')
+}
+
+/** Resolve when a <link> stylesheet has loaded (or failed, or after 3 seconds). */
+function waitForStylesheet(link) {
+  if (link.sheet) return Promise.resolve()
+  return new Promise((resolve) => {
+    link.addEventListener('load', resolve, { once: true })
+    link.addEventListener('error', resolve, { once: true })
+    setTimeout(resolve, 3000)
+  })
+}
+
+/**
  * Copy the finished report into a hidden iframe and print that iframe.
  *
  * Why an iframe: printing the main page means printing everything on it, including
@@ -92,20 +120,18 @@ async function printInFrame(reportHtml, title) {
   Object.assign(frame.style, { position: 'fixed', right: '0', bottom: '0', width: '0', height: '0', border: '0' })
   document.body.appendChild(frame)
 
-  // The app's styles: <style> tags in development, <link> tags in the production build.
-  const styles = [...document.querySelectorAll('style, link[rel="stylesheet"]')].map((el) => el.outerHTML).join('\n')
   const doc = frame.contentDocument
   doc.open()
   doc.write(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>${styles}</head>` +
-      `<body>${reportHtml}</body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>` +
+      `${collectStyles()}</head><body>${reportHtml}</body></html>`,
   )
   doc.close()
 
-  // Wait for the stylesheets and fonts, so the PDF never shows fallback fonts.
-  if (doc.readyState !== 'complete') {
-    await new Promise((resolve) => frame.addEventListener('load', resolve, { once: true }))
-  }
+  // Wait for any stylesheet that still has to load (the Google Fonts one), then for the
+  // fonts themselves, so the PDF never prints unstyled or with fallback fonts.
+  await Promise.all([...doc.querySelectorAll('link[rel="stylesheet"]')].map(waitForStylesheet))
+  void doc.body.offsetHeight // lay the page out, so the browser knows which fonts it needs
   await doc.fonts?.ready
   frame.contentWindow.focus()
   frame.contentWindow.print() // waits until the print dialog is closed (Chrome, Edge, Safari)
@@ -452,7 +478,7 @@ function DetailsPages({ analysis }) {
                 <span className="font-medium text-ink">{item.issue}</span>{' '}
                 <span className="text-ink-soft">{item.suggestion}</span>
               </p>
-              <pre className="mt-1 whitespace-pre-wrap rounded bg-chip px-2 py-1 font-mono text-[10px] text-ink [overflow-wrap:anywhere]">
+              <pre className="mt-1 whitespace-pre-wrap rounded bg-chip px-2 py-1 font-mono text-[10px] text-ink wrap-anywhere">
                 {item.code}
               </pre>
             </li>
