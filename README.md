@@ -4,8 +4,6 @@
 a profile of every column, charts, and insights written in plain English, such as
 *"Saturday has the highest average Usage_Minutes (46.6), 19% above the average of the other days."*
 
-![Overview of an analyzed dataset](docs/screenshots/overview.png)
-
 ## Features
 
 - **Overview:** row and column counts, missing values, duplicate rows, and detected column types.
@@ -33,58 +31,6 @@ a profile of every column, charts, and insights written in plain English, such a
   made with the browser's "Save as PDF" so charts stay sharp, or the insights as CSV.
 - **Four sample datasets** (screen time, online store sales, tropical weather, student
   performance) to try the app without uploading anything.
-
-| Insights | Explore |
-|---|---|
-| ![Insights grouped by category](docs/screenshots/insights.png) | ![Custom bar chart in the Explore tab](docs/screenshots/explore.png) |
-
-## Tools and how they're used
-
-### Backend (`backend/`)
-
-| Tool | How it's used |
-|---|---|
-| **Python 3.12** | The language for the whole backend. |
-| **FastAPI** | Defines the `/api` endpoints, validates requests, and serves the interactive docs at `/docs`. |
-| **Pydantic** | Describes the shape of every request and response (`app/schemas.py`), so bad input gets a clear error. |
-| **python-multipart** | Lets FastAPI receive the uploaded CSV file from a form. |
-| **Uvicorn** | Runs the app locally, reloading on code changes. |
-| **Gunicorn** | Runs the app in production with several Uvicorn workers. |
-| **pandas** | Reads the CSV, detects column types, computes statistics, groups and aggregates data for charts, and is the language of the suggested cleaning code. |
-| **NumPy** | Fast numeric work behind the statistics and chart bins. |
-| **SciPy** | `stats.linregress` fits the trend line over time and gives the p-value, so a trend is only reported when it's statistically meaningful (p < 0.05). |
-| **scikit-learn** | `IsolationForest` flags unusual rows for anomaly detection; `LinearRegression` extends trends into a forecast. |
-| **pytest** + **httpx** | Unit tests for the loader, profiler, insight and cleaning rules (using small fixture CSVs, including a deliberately messy one), plus API tests through FastAPI's `TestClient`. |
-
-### Frontend (`frontend/`)
-
-| Tool | How it's used |
-|---|---|
-| **React** | Builds the interface from small components (`src/components/`) and pages (`src/pages/`). |
-| **Vite** | Dev server with instant reload, and the production build. The Analysis page is split into its own file so the landing page loads fast. |
-| **React Router** | The pages (`/`, `/upload`, `/analysis`, `/about`). The active Analysis tab is kept in the URL (`?tab=insights`). |
-| **Tailwind CSS** | All styling. Colors, fonts and animations are defined once as theme tokens in `src/index.css`. |
-| **react-dropzone** | The drag-and-drop upload area, limited to one CSV file up to 5 MB. |
-| **PapaParse** | Previews the first rows of the file in the browser before it's uploaded. |
-| **Recharts** | Every chart: histograms, bar, line, area, scatter, box plots, heatmaps and the forecast. |
-| **fetch** | All API calls, kept in one file (`src/api/client.js`). |
-| **sessionStorage** | Keeps the current analysis, so refreshing the page doesn't lose it. |
-| **oxlint** | Lints the JavaScript (`npm run lint`). |
-| **Google Fonts** | Space Grotesk for text and IBM Plex Mono for numbers. |
-
-Animations (page transitions, scroll reveals, staggered cards) are plain CSS plus a small
-`IntersectionObserver` component, so no animation library is needed. They switch off when the
-system's "reduce motion" setting is on.
-
-### Hosting (planned)
-
-| Tool | How it's used |
-|---|---|
-| **Azure App Service** (Linux, Python 3.12) | Hosts the backend, started with `gunicorn -w 2 -k uvicorn.workers.UvicornWorker app.main:app`. |
-| **Vercel** | Hosts the frontend build. |
-
-There is no database: an uploaded dataset is kept in memory for 30 minutes so follow-up charts
-can reuse it, then it's discarded.
 
 ## How it works
 
@@ -156,7 +102,3 @@ pytest
 - The sample datasets are synthetic and were generated for this project. The newer ones come
   from `backend/scripts/make_samples.py`, which uses a fixed random seed, so they can be rebuilt
   exactly with `python scripts/make_samples.py`.
-
-## Roadmap
-
-- Deployment to Azure and Vercel
