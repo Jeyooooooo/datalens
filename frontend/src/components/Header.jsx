@@ -45,7 +45,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
         <Link to="/" className="flex items-center gap-2.5">
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
-          <span className="text-lg font-bold tracking-tight text-ink">DataLens</span>
+          <span className="font-display text-xl font-semibold tracking-tight text-ink">DataLens</span>
         </Link>
 
         {/* Segmented "pill" nav: the active page gets a raised white tab with an accent icon. */}

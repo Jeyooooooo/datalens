@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router'
+import Footer from './components/Footer'
 import Header from './components/Header'
 import Loader from './components/Loader'
 import About from './pages/About'
@@ -30,6 +31,7 @@ export default function App() {
           </div>
         </Suspense>
       </main>
+      <Footer />
     </div>
   )
 }

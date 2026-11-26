@@ -50,9 +50,9 @@ export default function HeatmapView({ cells, xLabel, yLabel }) {
 }
 
 function HeatCell({ value, share, label }) {
-  // Mix the accent into white: 6% for the smallest count up to 100% for the largest.
+  // Mix the accent into the paper color: 6% for the smallest count up to 100% for the largest.
   const strength = value === 0 ? 0 : Math.round(6 + share * 94)
-  const background = value === 0 ? 'var(--color-chip)' : `color-mix(in srgb, var(--color-accent) ${strength}%, white)`
+  const background = value === 0 ? 'var(--color-chip)' : `color-mix(in srgb, var(--color-accent) ${strength}%, var(--color-surface))`
   const darkCell = strength > 55
   return (
     <td
@@ -71,7 +71,7 @@ function Legend({ highest }) {
       <span>Fewer rows</span>
       <span
         className="h-2 w-32 rounded-full"
-        style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--color-accent) 6%, white), var(--color-accent))' }}
+        style={{ background: 'linear-gradient(to right, color-mix(in srgb, var(--color-accent) 6%, var(--color-surface)), var(--color-accent))' }}
       />
       <span>More rows (up to {formatNumber(highest)})</span>
     </div>

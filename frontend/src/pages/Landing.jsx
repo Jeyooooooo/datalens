@@ -32,7 +32,11 @@ export default function Landing() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
       <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <h1 className="mt-4 animate-fade-up text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+          <p className="label-mono inline-flex animate-fade-in items-center gap-2 rounded-full border border-dashed border-line-strong bg-surface/70 px-3 py-1 text-accent-dark">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            Automatic CSV analysis
+          </p>
+          <h1 className="mt-5 animate-fade-up text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
             Understand your data{' '}
             {/* A highlighter-style underline that sweeps in behind the words */}
             <span className="highlight-sweep">
@@ -111,7 +115,7 @@ const EXAMPLE_BARS = [100, 29, 7, 2, 1, 0.5, 0.5, 0.5, 0.5, 0.5]
 /** A static preview of what an analysis looks like, built from the sample dataset. */
 function ExampleOutput() {
   return (
-    <figure className="card card-hover relative animate-fade-up p-5" style={stagger(2, 100)} aria-label="Example of an analysis">
+    <figure className="card card-hover relative animate-fade-up p-5 transition-[rotate,translate,box-shadow] lg:rotate-[1.5deg] lg:hover:rotate-0" style={stagger(2, 100)} aria-label="Example of an analysis">
       <span className="label-mono absolute -top-2.5 left-4 rounded bg-ink px-2 py-0.5 text-white">
         Example output
       </span>

@@ -1,37 +1,52 @@
 @import "tailwindcss";
 
 /*
- * DataLens theme: a light "data lab notebook" look.
+ * DataLens theme: "warm paper". Cream notebook paper, forest-green ink and a
+ * terracotta accent.
  * All colors live here as named tokens (text-ink, bg-surface, border-line...),
  * so the palette can be changed in one place.
  */
 @theme {
-  /* Fonts (loaded in index.html): Space Grotesk for text, IBM Plex Mono for numbers. */
+  /* Fonts (loaded in index.html): Fraunces for headings, Space Grotesk for text,
+     IBM Plex Mono for numbers. */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Ink: text and primary buttons */
-  --color-ink: #0f1f2e;
-  --color-ink-soft: #2f4254;
-  --color-muted: #5b6b7a;
-  --color-faint: #8a97a3;
+  /* Ink: text and primary buttons (a deep forest green, not black) */
+  --color-ink: #1f2a24;
+  --color-ink-soft: #3a463e;
+  --color-muted: #6b6858;
+  --color-faint: #807a66; /* ≈ 4:1 on surface: for hints and small labels */
 
-  /* Surfaces and lines */
-  --color-canvas: #f3f6f8;
-  --color-surface: #ffffff;
-  --color-chip: #edf1f4;
-  --color-line-soft: #e6ebef;
-  --color-line: #d6dde4;
-  --color-line-strong: #b9c3cc;
+  /* "White" text (on ink and accent backgrounds) is a warm off-white. */
+  --color-white: #fffaf1;
 
-  /* The one accent color (also the chart color; validated for contrast and color-blindness) */
-  --color-accent: #0f8a73;
-  --color-accent-dark: #0a6656; /* for small text on light backgrounds */
-  --color-accent-light: #e2f3ef;
+  /* Surfaces and lines: paper tones */
+  --color-canvas: #f3ede2;
+  --color-surface: #fbf8f2;
+  --color-chip: #efe7d8;
+  --color-line-soft: #ebe3d4;
+  --color-line: #dfd4c0;
+  --color-line-strong: #c7b89e;
+
+  /* The one accent color: terracotta (also the chart color). Checked for contrast:
+     accent on surface ≈ 4.8:1, off-white on accent ≈ 4.9:1, accent-dark on surface ≈ 7:1. */
+  --color-accent: #b84d27;
+  --color-accent-dark: #8f3a1c; /* for small text on light backgrounds */
+  --color-accent-light: #f5e1d3;
+
+  /* Messages: errors and warnings, in tones that sit on paper */
+  --color-danger-bg: #f7e0d9;
+  --color-danger-line: #e8bcae;
+  --color-danger-ink: #862716;
+  --color-warning-bg: #f5ead2;
+  --color-warning-line: #e2cd9b;
+  --color-warning-ink: #6b4b10;
 
   /* A small, hard offset shadow gives cards some depth without blur */
-  --shadow-card: 3px 3px 0 0 rgb(15 31 46 / 0.06);
-  --shadow-card-lift: 5px 5px 0 0 rgb(15 138 115 / 0.14);
+  --shadow-card: 3px 3px 0 0 rgb(70 52 28 / 0.08);
+  --shadow-card-lift: 5px 5px 0 0 rgb(184 77 39 / 0.18);
 
   /* Animations, used as classes: animate-fade-up, animate-fade-in, animate-pop, animate-grow.
      Stagger a list by giving each item an animation-delay (see utils/motion.js). */
@@ -63,18 +78,32 @@
 body {
   @apply text-ink antialiased;
   background-color: var(--color-canvas);
-  /* Graph-paper grid plus two soft color glows. Pure CSS, no images to load. */
+  /* Paper: a fine grain (an inline SVG noise filter), two soft warm glows, and faint
+     ruled lines like a notebook. Pure CSS, no image files to load. */
   background-image:
-    radial-gradient(55rem 28rem at 88% -8%, rgb(15 138 115 / 0.11), transparent 65%),
-    radial-gradient(45rem 24rem at -8% 6%, rgb(56 97 140 / 0.08), transparent 65%),
-    linear-gradient(rgb(15 31 46 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(15 31 46 / 0.045) 1px, transparent 1px);
-  background-size: auto, auto, 28px 28px, 28px 28px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(55rem 28rem at 90% -10%, rgb(184 77 39 / 0.10), transparent 65%),
+    radial-gradient(45rem 26rem at -10% 4%, rgb(94 120 84 / 0.10), transparent 65%),
+    linear-gradient(rgb(70 52 28 / 0.05) 1px, transparent 1px);
+  background-size: 160px 160px, auto, auto, 100% 32px;
   background-attachment: fixed;
 }
 
+/* Headings use the serif display font, which gives the "printed page" feel. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: var(--color-accent-light);
+  color: var(--color-ink);
+}
+
 @layer components {
-  /* The standard white panel used for cards, tables and forms. */
+  /* The standard paper panel used for cards, tables and forms. */
   .card {
     @apply rounded-lg border border-line bg-surface shadow-card;
   }

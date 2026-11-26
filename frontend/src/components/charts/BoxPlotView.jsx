@@ -1,9 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { formatNumber, formatTick } from '../../utils/format'
-import { ACCENT, AXIS_LABEL, GRID, TICK } from './chartTheme'
+import { ACCENT, ACCENT_LIGHT as BOX_FILL, AXIS_LABEL, CURSOR_FILL, GRID, INK, TICK } from './chartTheme'
 
-const INK = '#0f1f2e' // --color-ink
-const BOX_FILL = '#e2f3ef' // --color-accent-light
 const MAX_BOX_WIDTH = 36
 
 /** Shorten long group names on the axis (the tooltip shows the full name). */
@@ -40,7 +38,7 @@ export default function BoxPlotView({ data, xLabel, yLabel, height = 320 }) {
           domain={['auto', 'auto']}
           label={{ value: yLabel, angle: -90, position: 'insideLeft', ...AXIS_LABEL }}
         />
-        <Tooltip cursor={{ fill: '#edf1f4' }} content={<BoxTooltip yLabel={yLabel} />} />
+        <Tooltip cursor={{ fill: CURSOR_FILL }} content={<BoxTooltip yLabel={yLabel} />} />
         <Bar dataKey={(row) => [row.min, row.max]} shape={<BoxShape />} isAnimationActive={false} />
       </BarChart>
     </ResponsiveContainer>

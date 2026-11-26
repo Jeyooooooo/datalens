@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts'
 import { formatDate, formatDateShort, formatNumber, formatTick } from '../../utils/format'
-import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, GRID, SURFACE, TICK } from './chartTheme'
+import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, CURSOR_LINE, GRID, SURFACE, TICK } from './chartTheme'
 
 /**
  * Combine history and forecast into one row per date. The forecast line starts
@@ -52,7 +52,7 @@ export default function ForecastChartView({ result, xLabel, yLabel, height = 300
             width={56}
             label={{ value: yLabel, angle: -90, position: 'insideLeft', ...AXIS_LABEL }}
           />
-          <Tooltip cursor={{ stroke: '#a8a29e', strokeWidth: 1 }} content={<ForecastTooltip yLabel={yLabel} />} />
+          <Tooltip cursor={{ stroke: CURSOR_LINE, strokeWidth: 1 }} content={<ForecastTooltip yLabel={yLabel} />} />
           <Area
             dataKey="band"
             stroke="none"

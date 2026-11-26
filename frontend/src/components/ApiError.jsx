@@ -18,7 +18,7 @@ function DatasetExpired() {
     'mt-3 inline-block rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-accent disabled:cursor-wait disabled:opacity-60'
 
   return (
-    <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+    <div role="alert" className="rounded-lg border border-warning-line bg-warning-bg px-4 py-3 text-sm text-warning-ink">
       <p className="font-semibold">This data is no longer on the server.</p>
       <p className="mt-1">
         Uploaded data is kept for 30 minutes, and is cleared when the server restarts.
@@ -35,7 +35,7 @@ function DatasetExpired() {
           Upload the file again
         </Link>
       )}
-      {error && <p className="mt-2 text-red-800">{error}</p>}
+      {error && <p className="mt-2 text-danger-ink">{error}</p>}
     </div>
   )
 }

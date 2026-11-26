@@ -8,6 +8,7 @@ import {
   AXIS_LABEL,
   BAR_RADIUS_RIGHT,
   BAR_RADIUS_UP,
+  CURSOR_FILL,
   GRID,
   MAX_BAR_SIZE,
   TICK,
@@ -42,7 +43,7 @@ export default function BarChartView({
   const chartHeight = height ?? (horizontal ? data.length * ROW_HEIGHT + 60 : 260)
   const tooltip = (
     <Tooltip
-      cursor={{ fill: '#f5f5f4' }}
+      cursor={{ fill: CURSOR_FILL }}
       content={<ChartTooltip xLabel={xLabel} yLabel={yLabel} formatX={formatX} />}
     />
   )
