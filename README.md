@@ -19,8 +19,8 @@ a profile of every column, charts, and insights written in plain English, such a
   - relationships: strong correlations (Pearson r ≥ 0.7), worded as correlation, never causation
   - time: best day of the week, and upward or downward trends (linear regression, p < 0.05)
 - **Trends:** each numeric column averaged over time, when the data has a date column.
-- **Explore:** build your own bar, line or scatter chart from any columns, with sum, average,
-  median or count.
+- **Explore:** build your own chart from any columns (bar, line, area, scatter, histogram,
+  box plot or heatmap), with sum, average, median or count.
 - **Anomaly detection:** an Isolation Forest (scikit-learn) flags unusual rows, including rows
   whose combination of values is rare, and explains each one ("Usage_Minutes is unusually high
   (456; typical 9 to 99.6)").
@@ -36,13 +36,50 @@ a profile of every column, charts, and insights written in plain English, such a
 |---|---|
 | ![Insights grouped by category](docs/screenshots/insights.png) | ![Custom bar chart in the Explore tab](docs/screenshots/explore.png) |
 
-## Tech stack
+## Tools and how they're used
 
-| Part | Tools |
+### Backend (`backend/`)
+
+| Tool | How it's used |
 |---|---|
-| Backend | Python, FastAPI, pandas, NumPy, SciPy, scikit-learn, pytest |
-| Frontend | React (Vite), Tailwind CSS, React Router, Recharts, react-dropzone, PapaParse |
-| Hosting (planned) | Azure App Service (backend), Vercel (frontend) |
+| **Python 3.12** | The language for the whole backend. |
+| **FastAPI** | Defines the `/api` endpoints, validates requests, and serves the interactive docs at `/docs`. |
+| **Pydantic** | Describes the shape of every request and response (`app/schemas.py`), so bad input gets a clear error. |
+| **python-multipart** | Lets FastAPI receive the uploaded CSV file from a form. |
+| **Uvicorn** | Runs the app locally, reloading on code changes. |
+| **Gunicorn** | Runs the app in production with several Uvicorn workers. |
+| **pandas** | Reads the CSV, detects column types, computes statistics, groups and aggregates data for charts, and is the language of the suggested cleaning code. |
+| **NumPy** | Fast numeric work behind the statistics and chart bins. |
+| **SciPy** | `stats.linregress` fits the trend line over time and gives the p-value, so a trend is only reported when it's statistically meaningful (p < 0.05). |
+| **scikit-learn** | `IsolationForest` flags unusual rows for anomaly detection; `LinearRegression` extends trends into a forecast. |
+| **pytest** + **httpx** | Unit tests for the loader, profiler, insight and cleaning rules (using small fixture CSVs, including a deliberately messy one), plus API tests through FastAPI's `TestClient`. |
+
+### Frontend (`frontend/`)
+
+| Tool | How it's used |
+|---|---|
+| **React** | Builds the interface from small components (`src/components/`) and pages (`src/pages/`). |
+| **Vite** | Dev server with instant reload, and the production build. The Analysis page is split into its own file so the landing page loads fast. |
+| **React Router** | The pages (`/`, `/upload`, `/analysis`, `/about`). The active Analysis tab is kept in the URL (`?tab=insights`). |
+| **Tailwind CSS** | All styling. Colors, fonts and animations are defined once as theme tokens in `src/index.css`. |
+| **react-dropzone** | The drag-and-drop upload area, limited to one CSV file up to 5 MB. |
+| **PapaParse** | Previews the first rows of the file in the browser before it's uploaded. |
+| **Recharts** | Every chart: histograms, bar, line, area, scatter, box plots, heatmaps and the forecast. |
+| **fetch** | All API calls, kept in one file (`src/api/client.js`). |
+| **sessionStorage** | Keeps the current analysis, so refreshing the page doesn't lose it. |
+| **oxlint** | Lints the JavaScript (`npm run lint`). |
+| **Google Fonts** | Space Grotesk for text and IBM Plex Mono for numbers. |
+
+Animations (page transitions, scroll reveals, staggered cards) are plain CSS plus a small
+`IntersectionObserver` component, so no animation library is needed. They switch off when the
+system's "reduce motion" setting is on.
+
+### Hosting (planned)
+
+| Tool | How it's used |
+|---|---|
+| **Azure App Service** (Linux, Python 3.12) | Hosts the backend, started with `gunicorn -w 2 -k uvicorn.workers.UvicornWorker app.main:app`. |
+| **Vercel** | Hosts the frontend build. |
 
 There is no database: an uploaded dataset is kept in memory for 30 minutes so follow-up charts
 can reuse it, then it's discarded.
@@ -57,7 +94,8 @@ can reuse it, then it's discarded.
 3. The profiler computes statistics and chart data for each column.
 4. Each insight rule is a small, separately tested function. The results are sorted by importance
    and the top 15 are returned.
-5. Cleaning suggestions are rule-based too. Each rule returns the issue, the fix, and a pandas snippet.
+5. Cleaning suggestions are rule-based too. Each rule returns the issue, the fix, and a pandas
+   snippet. Your file is never changed: you choose which fixes to run.
 6. Anomaly detection and forecasts run on demand, when you open their tab, so the main analysis
    stays fast.
 7. The React frontend shows everything in tabs.
