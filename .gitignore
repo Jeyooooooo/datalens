@@ -14,3 +14,8 @@ Thumbs.db
 
 # Claude Code project notes (kept locally, not published)
 CLAUDE.md
+
+# Stray empty files created by a hook with an unquoted path (C:\Users\Gio Andrew Briones\...)
+Andrew
+Briones.claude*
+C*UsersGio
