@@ -1,6 +1,5 @@
 import TechStack from '../components/TechStack'
-
-const GITHUB_URL = 'https://github.com/Jeyooooooo/datalens'
+import { GITHUB_URL } from '../data/links'
 
 const limitations = [
   'CSV files only, up to 5 MB.',

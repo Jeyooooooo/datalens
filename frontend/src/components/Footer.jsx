@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
-
-const GITHUB_URL = 'https://github.com/Jeyooooooo/datalens'
+import { GITHUB_URL, SUMWHERE_URL } from '../data/links'
 
 /** Site footer: the name, a one-line summary and a few links. */
 export default function Footer() {
@@ -14,6 +13,9 @@ export default function Footer() {
         <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Footer">
           <Link to="/upload" className="text-ink-soft transition-colors hover:text-accent-dark">Upload</Link>
           <Link to="/about" className="text-ink-soft transition-colors hover:text-accent-dark">About</Link>
+          <a href={SUMWHERE_URL} target="_blank" rel="noreferrer" className="text-ink-soft transition-colors hover:text-accent-dark">
+            Sumwhere: Excel &amp; SQL ↗
+          </a>
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-ink-soft transition-colors hover:text-accent-dark">
             GitHub ↗
           </a>

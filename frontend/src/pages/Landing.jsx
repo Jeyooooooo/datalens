@@ -7,6 +7,7 @@ import DataPipeline from '../components/DataPipeline'
 import { AnalysisLoader } from '../components/Loader'
 import ProcessSteps from '../components/ProcessSteps'
 import Reveal from '../components/Reveal'
+import SumwhereSection from '../components/SumwhereSection'
 import { DEFAULT_SAMPLE, sampleSource } from '../data/samples'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
 import { stagger } from '../utils/motion'
@@ -97,6 +98,10 @@ export default function Landing() {
 
       <Reveal>
         <DataPipeline />
+      </Reveal>
+
+      <Reveal>
+        <SumwhereSection />
       </Reveal>
 
       <Reveal>

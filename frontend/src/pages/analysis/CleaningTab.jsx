@@ -1,5 +1,6 @@
 import CopyButton from '../../components/CopyButton'
 import Notice from '../../components/Notice'
+import { SUMWHERE_URL } from '../../data/links'
 import { baseName, cleaningScript, downloadFile } from '../../utils/exportReport'
 
 const PRIORITY_STYLES = {
@@ -35,6 +36,8 @@ export default function CleaningTab({ analysis }) {
         </button>
       </div>
 
+      <SumwhereTip />
+
       <ol className="flex flex-col gap-3">
         {suggestions.map((item, index) => (
           <li key={index} className="card p-4">
@@ -62,5 +65,26 @@ export default function CleaningTab({ analysis }) {
         data before applying it.
       </p>
     </div>
+  )
+}
+
+/** Points people who clean data in Excel or SQL to the companion site. */
+function SumwhereTip() {
+  return (
+    <aside className="flex flex-col gap-3 rounded-lg border border-dashed border-accent/50 bg-accent-light/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-sm text-ink-soft">
+        <span className="font-medium text-ink">Cleaning in Excel or SQL instead?</span> Sumwhere lists the
+        formulas and queries for common data tasks.
+      </p>
+      <a
+        href={SUMWHERE_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="press group shrink-0 self-start rounded-lg border border-accent bg-surface px-4 py-2 text-sm font-medium text-accent-dark transition-colors hover:bg-accent hover:text-white sm:self-auto"
+      >
+        Open Sumwhere{' '}
+        <span className="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+      </a>
+    </aside>
   )
 }
