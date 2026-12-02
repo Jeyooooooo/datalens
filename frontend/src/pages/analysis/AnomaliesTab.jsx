@@ -3,7 +3,7 @@ import { detectAnomalies } from '../../api/client'
 import ApiError from '../../components/ApiError'
 import Loader from '../../components/Loader'
 import Notice from '../../components/Notice'
-import { formatNumber } from '../../utils/format'
+import { formatCell, formatNumber } from '../../utils/format'
 
 /** Unusual rows found by an Isolation Forest (fetched when the tab opens). */
 export default function AnomaliesTab({ analysis }) {
@@ -69,15 +69,13 @@ function AnomalyCard({ anomaly }) {
         <ScoreBar score={anomaly.score} />
       </div>
       <p className="mt-1 text-sm text-ink-soft">{anomaly.explanation}</p>
-      <details className="mt-2 text-xs text-muted">
-        <summary className="cursor-pointer select-none hover:text-ink">Show full row</summary>
+      <details className="mt-1 text-xs text-muted">
+        <summary className="cursor-pointer py-1.5 select-none hover:text-ink">Show full row</summary>
         <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-4">
           {Object.entries(anomaly.values).map(([column, value]) => (
             <div key={column} className="min-w-0">
-              <dt className="truncate text-muted">{column}</dt>
-              <dd className="truncate font-medium text-ink-soft">
-                {value === null ? '–' : typeof value === 'number' ? formatNumber(value) : String(value)}
-              </dd>
+              <dt className="wrap-anywhere text-muted">{column}</dt>
+              <dd className="wrap-anywhere font-medium text-ink-soft">{formatCell(value)}</dd>
             </div>
           ))}
         </dl>

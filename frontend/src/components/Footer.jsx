@@ -10,13 +10,13 @@ export default function Footer() {
           <p className="font-display text-lg font-semibold text-ink">DataLens</p>
           <p className="text-sm text-muted">Upload a CSV, get the story behind it.</p>
         </div>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Footer">
-          <Link to="/upload" className="text-ink-soft transition-colors hover:text-accent-dark">Upload</Link>
-          <Link to="/about" className="text-ink-soft transition-colors hover:text-accent-dark">About</Link>
-          <a href={SUMWHERE_URL} target="_blank" rel="noreferrer" className="text-ink-soft transition-colors hover:text-accent-dark">
+        <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Footer">
+          <Link to="/upload" className="py-1.5 text-ink-soft transition-colors hover:text-accent-dark">Upload</Link>
+          <Link to="/about" className="py-1.5 text-ink-soft transition-colors hover:text-accent-dark">About</Link>
+          <a href={SUMWHERE_URL} target="_blank" rel="noreferrer" className="py-1.5 text-ink-soft transition-colors hover:text-accent-dark">
             SumWhere: Excel &amp; SQL ↗
           </a>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-ink-soft transition-colors hover:text-accent-dark">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="py-1.5 text-ink-soft transition-colors hover:text-accent-dark">
             GitHub ↗
           </a>
         </nav>

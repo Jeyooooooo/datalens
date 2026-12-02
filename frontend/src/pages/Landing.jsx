@@ -124,7 +124,7 @@ function ExampleOutput() {
       <span className="label-mono absolute -top-2.5 left-4 rounded bg-ink px-2 py-0.5 text-white">
         Example output
       </span>
-      <div className="flex items-baseline justify-between gap-3 border-b border-line-soft pb-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-line-soft pb-3">
         <p className="font-mono text-sm font-medium text-ink">screentime_sample.csv</p>
         <p className="font-mono text-xs text-muted">913 rows · 7 cols</p>
       </div>

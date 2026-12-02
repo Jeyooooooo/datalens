@@ -12,6 +12,7 @@ import {
   GRID,
   MAX_BAR_SIZE,
   TICK,
+  yAxisLabel,
 } from './chartTheme'
 
 const ROW_HEIGHT = 30 // per bar, for horizontal charts
@@ -70,7 +71,7 @@ export default function BarChartView({
             tickFormatter={(value) => truncate(formatX(value))}
             stroke={GRID}
             interval={0}
-            label={{ value: xLabel, angle: -90, position: 'insideLeft', ...AXIS_LABEL }}
+            label={yAxisLabel(xLabel, chartHeight)}
           />
           {tooltip}
           <Bar dataKey={yKey} fill={ACCENT} radius={BAR_RADIUS_RIGHT} maxBarSize={MAX_BAR_SIZE} animationDuration={ANIMATION_MS} isAnimationActive={animate} />
@@ -99,7 +100,7 @@ export default function BarChartView({
           tickFormatter={formatTick}
           stroke={GRID}
           width={56}
-          label={{ value: yLabel, angle: -90, position: 'insideLeft', ...AXIS_LABEL }}
+          label={yAxisLabel(yLabel, chartHeight)}
         />
         {tooltip}
         <Bar dataKey={yKey} fill={ACCENT} radius={BAR_RADIUS_UP} maxBarSize={MAX_BAR_SIZE * 2} animationDuration={ANIMATION_MS} isAnimationActive={animate} />

@@ -48,15 +48,15 @@ export default function Header() {
           <span className="font-display text-xl font-semibold tracking-tight text-ink">DataLens</span>
         </Link>
 
-        {/* Segmented "pill" nav: the active page gets a raised white tab with an accent icon. */}
-        <nav className="flex items-center gap-1 rounded-lg border border-line bg-chip/80 p-1 text-sm">
+        {/* Segmented "pill" nav: the active page gets a raised white tab with an accent icon.
+            On phones each label sits under its icon, so everything fits beside the logo. */}
+        <nav className="flex shrink-0 items-center rounded-lg border border-line bg-chip/80 p-1 sm:gap-1">
           {links.map(({ to, label, Icon }) => (
             <NavLink
               key={to}
               to={to}
-              aria-label={label}
               className={({ isActive }) =>
-                `group flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-medium transition-all ${
+                `group flex flex-col items-center gap-0.5 rounded-md px-2 py-1 text-[11px] leading-4 font-medium transition-all sm:flex-row sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-sm ${
                   isActive
                     ? 'bg-surface text-ink shadow-card ring-1 ring-line animate-pop'
                     : 'text-muted hover:bg-surface/60 hover:text-ink'
@@ -79,8 +79,7 @@ export default function Header() {
                   >
                     <Icon />
                   </svg>
-                  {/* Labels hide on very small screens; the icons (with aria-labels) remain. */}
-                  <span className="hidden min-[400px]:inline">{label}</span>
+                  {label}
                 </>
               )}
             </NavLink>

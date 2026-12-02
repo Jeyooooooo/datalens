@@ -10,7 +10,7 @@ const EXAMPLES = [
 export default function SumwhereSection() {
   return (
     <section className="mt-16" aria-labelledby="sumwhere-heading">
-      <div className="panel grid gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:items-center xl:gap-16">
+      <div className="panel grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:items-center xl:gap-16">
         <div>
           <p className="label-mono text-accent-dark">Keep learning</p>
           <h2 id="sumwhere-heading" className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">

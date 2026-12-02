@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts'
 import { formatDate, formatDateShort, formatNumber, formatTick } from '../../utils/format'
-import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, CURSOR_LINE, GRID, SURFACE, TICK } from './chartTheme'
+import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, CURSOR_LINE, GRID, SURFACE, TICK, yAxisLabel } from './chartTheme'
 
 /**
  * Combine history and forecast into one row per date. The forecast line starts
@@ -35,7 +35,7 @@ export default function ForecastChartView({ result, xLabel, yLabel, height = 300
     <div>
       <Legend />
       <ResponsiveContainer width="100%" height={height}>
-        <ComposedChart data={rows} margin={{ top: 8, right: 16, bottom: 24, left: 8 }}>
+        <ComposedChart data={rows} margin={{ top: 8, right: 24, bottom: 24, left: 8 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
           <XAxis
             dataKey="label"
@@ -50,7 +50,7 @@ export default function ForecastChartView({ result, xLabel, yLabel, height = 300
             tickFormatter={formatTick}
             stroke={GRID}
             width={56}
-            label={{ value: yLabel, angle: -90, position: 'insideLeft', ...AXIS_LABEL }}
+            label={yAxisLabel(yLabel, height)}
           />
           <Tooltip cursor={{ stroke: CURSOR_LINE, strokeWidth: 1 }} content={<ForecastTooltip yLabel={yLabel} />} />
           <Area

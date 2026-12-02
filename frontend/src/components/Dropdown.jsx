@@ -130,7 +130,7 @@ export default function Dropdown({ label, value, options, onChange, disabled = f
           aria-activedescendant={`${id}-option-${activeIndex}`}
           onKeyDown={onListKeyDown}
           // At least as wide as the field, wider if the options need it (up to 20rem).
-          className="card absolute top-full z-30 mt-1.5 max-h-80 origin-top animate-pop w-max min-w-full max-w-[20rem] overflow-auto p-1 focus:outline-none"
+          className="card absolute top-full z-30 mt-1.5 max-h-80 origin-top animate-pop w-max min-w-full max-w-[min(20rem,calc(100vw-4rem))] overflow-auto p-1 focus:outline-none"
         >
           {options.map((option, index) => {
             const isSelected = index === selectedIndex

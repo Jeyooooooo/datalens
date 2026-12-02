@@ -10,7 +10,7 @@ import {
 } from 'recharts'
 import { formatNumber, formatTick } from '../../utils/format'
 import ChartTooltip from './ChartTooltip'
-import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, GRID, TICK } from './chartTheme'
+import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, GRID, TICK, yAxisLabel } from './chartTheme'
 
 /** A scatter plot of {x, y} points. Semi-transparent so overlapping points show. */
 export default function ScatterChartView({ data, xLabel, yLabel, height = 320 }) {
@@ -37,7 +37,7 @@ export default function ScatterChartView({ data, xLabel, yLabel, height = 320 })
           stroke={GRID}
           width={56}
           domain={['auto', 'auto']}
-          label={{ value: yLabel, angle: -90, position: 'insideLeft', ...AXIS_LABEL }}
+          label={yAxisLabel(yLabel, height)}
         />
         {/* Fixed marker size: area 64 ≈ 9px across. */}
         <ZAxis range={[64, 64]} />

@@ -82,7 +82,7 @@ export default function PreviewSection({ analysis }) {
               type="button"
               aria-pressed={mode === option.id}
               onClick={() => chooseMode(option.id)}
-              className={`rounded-md px-3 py-1.5 font-medium ${
+              className={`grow rounded-md px-3 py-1.5 font-medium ${
                 mode === option.id ? 'bg-accent text-white' : 'text-muted hover:bg-chip'
               }`}
             >
@@ -128,7 +128,8 @@ function RowInput({ label, value, onChange, max }) {
         max={max}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-28 rounded-lg border border-line-strong px-3 py-2 font-mono tabular-nums text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light"
+        // 16px text on phones: iPhones zoom the page when a smaller input is tapped.
+        className="w-28 rounded-lg text-base sm:text-sm border border-line-strong px-3 py-2 font-mono tabular-nums text-ink-soft focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-light"
       />
     </label>
   )

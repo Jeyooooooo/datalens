@@ -41,8 +41,9 @@ export default function CleaningTab({ analysis }) {
       <ol className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-x-4">
         {suggestions.map((item, index) => (
           <li key={index} className="card p-4">
-            <div className="flex items-start gap-3">
-              <span className={`label-mono mt-0.5 w-16 shrink-0 rounded px-1.5 py-0.5 text-center ${PRIORITY_STYLES[item.priority]}`}>
+            {/* On phones the badge goes on top, so the code gets the card's full width. */}
+            <div className="flex flex-col gap-2 sm:flex-row sm:gap-3">
+              <span className={`label-mono mt-0.5 h-fit w-16 shrink-0 rounded px-1.5 py-0.5 text-center ${PRIORITY_STYLES[item.priority]}`}>
                 {item.priority}
               </span>
               <div className="min-w-0 flex-1">

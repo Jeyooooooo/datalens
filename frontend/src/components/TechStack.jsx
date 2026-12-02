@@ -46,7 +46,8 @@ export default function TechStack() {
             {group.name}
             <span className="text-faint">· {group.tools.length}</span>
           </h3>
-          <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+          {/* As many columns as fit, each wide enough that no name gets cut off. */}
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(14.5rem,100%),1fr))] gap-2">
             {group.tools.map((tool) => (
               <ToolTile key={tool.name} tool={tool} />
             ))}

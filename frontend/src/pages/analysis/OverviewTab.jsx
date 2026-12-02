@@ -47,7 +47,7 @@ export default function OverviewTab({ analysis, openTab }) {
                 style={stagger(index, 35, 15)}
                 className="flex animate-fade-in items-center justify-between gap-3 px-4 py-2 text-sm transition-colors hover:bg-canvas/70"
               >
-                <span className="truncate font-medium text-ink-soft">{column.name}</span>
+                <span className="min-w-0 wrap-anywhere font-medium text-ink-soft">{column.name}</span>
                 <span className="flex shrink-0 items-center gap-3">
                   {column.missing > 0 && (
                     <span className="text-xs text-muted">{formatPct(column.missing_pct)} missing</span>
@@ -63,7 +63,7 @@ export default function OverviewTab({ analysis, openTab }) {
           <div className="mb-3 flex items-baseline justify-between">
             <h2 className="font-semibold text-ink">Top insights</h2>
             {insights.length > TOP_INSIGHTS && (
-              <button type="button" onClick={() => openTab('insights')} className="text-sm font-medium text-accent-dark hover:underline">
+              <button type="button" onClick={() => openTab('insights')} className="py-1 text-sm font-medium text-accent-dark hover:underline">
                 See all {insights.length}
               </button>
             )}

@@ -22,3 +22,20 @@ export const ANIMATE = !window.matchMedia('(prefers-reduced-motion: reduce)').ma
 
 export const TICK = { fill: AXIS_TEXT, fontSize: 11, fontFamily: MONO } // numbers in monospace
 export const AXIS_LABEL = { fill: AXIS_TEXT, fontSize: 12, fontWeight: 500 }
+
+/**
+ * The label along the y-axis: rotated, centered on the axis, and shortened when the
+ * chart isn't tall enough for it (the chart's title has the full name).
+ * height: the chart's height in pixels; other values (e.g. "100%") skip the shortening.
+ */
+export function yAxisLabel(text, height) {
+  const room = typeof height === 'number' ? Math.floor((height - 60) / 6.5) : Infinity // ~6.5px per letter
+  const value = String(text ?? '')
+  return {
+    value: value.length > room ? `${value.slice(0, Math.max(room - 1, 1))}…` : value,
+    angle: -90,
+    position: 'insideLeft',
+    ...AXIS_LABEL,
+    style: { textAnchor: 'middle' },
+  }
+}

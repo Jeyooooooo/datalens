@@ -26,8 +26,8 @@ function DataTable({ rows, columns, xKey, yKey, xLabel, yLabel, formatX = String
     { key: yKey, label: yLabel, numeric: true },
   ]
   return (
-    <details className="mt-2 text-xs text-muted">
-      <summary className="cursor-pointer select-none hover:text-ink">
+    <details className="mt-1 text-xs text-muted">
+      <summary className="cursor-pointer py-1.5 select-none hover:text-ink">
         View data table
       </summary>
       <div className="mt-2 max-h-60 overflow-auto rounded border border-line">

@@ -19,6 +19,12 @@ export function formatNumber(value) {
   return fullNumber.format(value)
 }
 
+/** A value from a dataset row, for display: "2024-03-09T00:00:00" -> "2024-03-09". */
+export function formatCell(value) {
+  if (typeof value === 'string') return value.replace(/^(\d{4}-\d{2}-\d{2})T00:00:00$/, '$1')
+  return formatNumber(value)
+}
+
 /** For axis ticks: full under 10,000, compact above (12K, 1.5M). */
 export function formatTick(value) {
   if (typeof value !== 'number') return String(value)
