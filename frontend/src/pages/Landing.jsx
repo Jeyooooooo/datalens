@@ -7,11 +7,11 @@ import DataPipeline from '../components/DataPipeline'
 import { AnalysisLoader } from '../components/Loader'
 import ProcessSteps from '../components/ProcessSteps'
 import Reveal from '../components/Reveal'
+import SectionHeading from '../components/SectionHeading'
 import SumwhereSection from '../components/SumwhereSection'
 import { DEFAULT_SAMPLE, sampleSource } from '../data/samples'
 import { useRunAnalysis } from '../hooks/useRunAnalysis'
 import { stagger } from '../utils/motion'
-
 
 const steps = [
   { title: 'Upload a CSV', text: 'Drag in any CSV file up to 5 MB. Nothing is stored permanently.' },
@@ -31,17 +31,17 @@ export default function Landing() {
   }, [])
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:py-20">
-      <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+    <div className="page-width py-10 lg:py-14">
+      <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] xl:gap-20">
         <div>
-          <h1 className="mt-5 animate-fade-up text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl">
+          <h1 className="animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-8xl">
             Understand your data{' '}
             {/* A highlighter-style underline that sweeps in behind the words */}
             <span className="highlight-sweep">
               in seconds
             </span>
           </h1>
-          <p className="mt-5 max-w-xl animate-fade-up text-lg text-muted" style={stagger(1, 100)}>
+          <p className="mt-6 max-w-2xl animate-fade-up text-lg text-muted xl:text-xl" style={stagger(1, 100)}>
             DataLens turns a CSV file into an automatic analysis: an overview, a profile of every
             column, charts, and insights written in plain English.
           </p>
@@ -76,24 +76,27 @@ export default function Landing() {
             </div>
           )}
           <p className="label-mono mt-6 animate-fade-in text-faint" style={stagger(4, 100)}>No sign-up · Data is deleted after 30 minutes</p>
+
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {features.map((feature) => (
+              <li
+                key={feature}
+                className="label-mono cursor-default rounded-full border border-line bg-surface/80 px-3 py-1.5 text-ink-soft transition-colors hover:border-accent hover:text-accent-dark"
+              >
+                {feature}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <ExampleOutput />
       </section>
 
-      <Reveal as="ul" className="mt-16 flex flex-wrap gap-2">
-        {features.map((feature) => (
-          <li
-            key={feature}
-            className="label-mono cursor-default rounded-full border border-line bg-surface/80 px-3 py-1.5 text-ink-soft transition-colors hover:border-accent hover:text-accent-dark"
-          >
-            {feature}
-          </li>
-        ))}
-      </Reveal>
-
-      <Reveal as="section" className="mt-6" aria-label="How it works">
-        <ProcessSteps steps={steps} />
+      <Reveal as="section" className="mt-16" aria-labelledby="steps-heading">
+        <SectionHeading id="steps-heading" title="How it works" />
+        <div className="mt-4">
+          <ProcessSteps steps={steps} />
+        </div>
       </Reveal>
 
       <Reveal>
@@ -117,7 +120,7 @@ const EXAMPLE_BARS = [100, 29, 7, 2, 1, 0.5, 0.5, 0.5, 0.5, 0.5]
 /** A static preview of what an analysis looks like, built from the sample dataset. */
 function ExampleOutput() {
   return (
-    <figure className="card card-hover relative animate-fade-up p-5 transition-[rotate,translate,box-shadow] lg:rotate-[1.5deg] lg:hover:rotate-0" style={stagger(2, 100)} aria-label="Example of an analysis">
+    <figure className="panel relative animate-fade-up p-5 xl:p-7" style={stagger(2, 100)} aria-label="Example of an analysis">
       <span className="label-mono absolute -top-2.5 left-4 rounded bg-ink px-2 py-0.5 text-white">
         Example output
       </span>
@@ -140,7 +143,7 @@ function ExampleOutput() {
       </dl>
 
       <p className="text-xs font-medium text-ink-soft">Distribution of Usage_Minutes</p>
-      <div className="mt-2 flex h-20 items-end gap-1 border-b border-line" aria-hidden="true">
+      <div className="mt-2 flex h-24 items-end gap-1 lg:h-36 xl:h-44 border-b border-line" aria-hidden="true">
         {EXAMPLE_BARS.map((height, index) => (
           <div
             key={index}

@@ -31,10 +31,10 @@ export default function AnomaliesTab({ analysis }) {
   if (notice) return <Notice>{notice}</Notice>
 
   return (
-    <div className="flex max-w-5xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <div>
         <p className="font-medium text-ink">{result.summary}</p>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 max-w-4xl text-sm text-muted">
           Found with an Isolation Forest, which flags rows that are easy to separate from the
           rest, including rows whose combination of values is rare. &ldquo;Typical&rdquo; means the
           middle 90% of values.
@@ -46,7 +46,7 @@ export default function AnomaliesTab({ analysis }) {
       {result.anomalies.length === 0 ? (
         <Notice>No unusual rows were found.</Notice>
       ) : (
-        <ol className="flex flex-col gap-3">
+        <ol className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2 lg:gap-x-4">
           {result.anomalies.map((anomaly) => (
             <AnomalyCard key={anomaly.row} anomaly={anomaly} />
           ))}

@@ -29,7 +29,7 @@ export default function Dropzone({ onFile, onError }) {
   return (
     <div
       {...getRootProps()}
-      className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-12 text-center transition-[color,background-color,border-color,scale] duration-200 ${
+      className={`flex grow cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-12 text-center transition-[color,background-color,border-color,scale] duration-200 ${
         isDragActive
           ? 'scale-[1.01] border-accent bg-accent-light'
           : 'border-line-strong bg-surface hover:border-accent hover:bg-chip'

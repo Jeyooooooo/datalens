@@ -5,6 +5,7 @@ import { formatNumber, formatPct } from '../../utils/format'
 import { stagger } from '../../utils/motion'
 import PreviewSection from './PreviewSection'
 
+const TOP_INSIGHTS = 6 // enough to sit beside the column list without a big gap
 const TYPE_ORDER = ['numeric', 'categorical', 'datetime', 'boolean', 'text']
 
 export default function OverviewTab({ analysis, openTab }) {
@@ -61,13 +62,13 @@ export default function OverviewTab({ analysis, openTab }) {
         <div>
           <div className="mb-3 flex items-baseline justify-between">
             <h2 className="font-semibold text-ink">Top insights</h2>
-            {insights.length > 3 && (
+            {insights.length > TOP_INSIGHTS && (
               <button type="button" onClick={() => openTab('insights')} className="text-sm font-medium text-accent-dark hover:underline">
                 See all {insights.length}
               </button>
             )}
           </div>
-          <InsightList insights={insights.slice(0, 3)} grouped={false} />
+          <InsightList insights={insights.slice(0, TOP_INSIGHTS)} grouped={false} />
         </div>
       </section>
 

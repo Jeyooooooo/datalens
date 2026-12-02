@@ -41,8 +41,8 @@ const links = [
 export default function Header() {
   return (
     // Semi-transparent with a blur, so the graph-paper background shows through.
-    <header className="sticky top-0 z-20 border-b border-line bg-surface/75 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
+    <header className="sticky top-0 z-20 border-b border-ink bg-surface/75 backdrop-blur-md">
+      <div className="page-width flex items-center justify-between gap-3 py-2.5">
         <Link to="/" className="flex items-center gap-2.5">
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
           <span className="font-display text-xl font-semibold tracking-tight text-ink">DataLens</span>

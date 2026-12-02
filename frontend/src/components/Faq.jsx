@@ -1,3 +1,5 @@
+import SectionHeading from './SectionHeading'
+
 const faqs = [
   {
     question: 'What kind of files can I upload?',
@@ -34,15 +36,13 @@ const faqs = [
 /** Frequently asked questions, as an accordion built on native <details> elements. */
 export default function Faq() {
   return (
-    <section className="mt-20" aria-labelledby="faq-heading">
-      <p className="label-mono text-accent-dark">FAQ</p>
-      <h2 id="faq-heading" className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        Frequently asked questions
-      </h2>
+    <section className="mt-16" aria-labelledby="faq-heading">
+      <SectionHeading id="faq-heading" title="Frequently asked questions" />
 
-      <div className="card mt-6 divide-y divide-line-soft">
+      {/* items-start: opening one question doesn't stretch the one beside it. */}
+      <div className="mt-6 grid items-start gap-3 lg:grid-cols-2 lg:gap-x-6">
         {faqs.map(({ question, answer }) => (
-          <details key={question} className="group transition-colors open:bg-canvas/50">
+          <details key={question} className="card group">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-ink transition-colors hover:text-accent-dark [&::-webkit-details-marker]:hidden">
               {question}
               {/* A plus that rotates into an "x" when the answer is open. */}

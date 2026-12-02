@@ -31,9 +31,9 @@ export default function TrendsTab({ analysis }) {
   return (
     <div className="flex flex-col gap-8">
       {trendInsights.length > 0 && (
-        <section className="max-w-3xl">
+        <section>
           <h2 className="mb-3 font-semibold text-ink">Trend insights</h2>
-          <InsightList insights={trendInsights} grouped={false} />
+          <InsightList insights={trendInsights} grouped={false} wide />
         </section>
       )}
 

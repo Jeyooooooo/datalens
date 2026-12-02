@@ -37,11 +37,11 @@ export default function Analysis() {
   const openTab = (id) => setSearchParams({ tab: id })
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className="page-width py-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm text-muted">Analysis of</p>
-          <h1 className="break-all text-2xl font-bold text-ink">{analysis.filename}</h1>
+          <h1 className="break-all text-3xl font-bold text-ink sm:text-4xl">{analysis.filename}</h1>
         </div>
         <div className="flex gap-2 self-start sm:self-auto">
           <button

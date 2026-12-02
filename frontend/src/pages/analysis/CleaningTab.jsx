@@ -21,7 +21,7 @@ export default function CleaningTab({ analysis }) {
   }
 
   return (
-    <div className="flex max-w-4xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted">
           {suggestions.length} suggestion{suggestions.length === 1 ? '' : 's'}, most important
@@ -38,7 +38,7 @@ export default function CleaningTab({ analysis }) {
 
       <SumwhereTip />
 
-      <ol className="flex flex-col gap-3">
+      <ol className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-x-4">
         {suggestions.map((item, index) => (
           <li key={index} className="card p-4">
             <div className="flex items-start gap-3">
@@ -73,7 +73,7 @@ function SumwhereTip() {
   return (
     <aside className="flex flex-col gap-3 rounded-lg border border-dashed border-accent/50 bg-accent-light/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-ink-soft">
-        <span className="font-medium text-ink">Cleaning in Excel or SQL instead?</span> Sumwhere lists the
+        <span className="font-medium text-ink">Cleaning in Excel or SQL instead?</span> SumWhere lists the
         formulas and queries for common data tasks.
       </p>
       <a
@@ -82,7 +82,7 @@ function SumwhereTip() {
         rel="noreferrer"
         className="press group shrink-0 self-start rounded-lg border border-accent bg-surface px-4 py-2 text-sm font-medium text-accent-dark transition-colors hover:bg-accent hover:text-white sm:self-auto"
       >
-        Open Sumwhere{' '}
+        Open SumWhere{' '}
         <span className="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
       </a>
     </aside>

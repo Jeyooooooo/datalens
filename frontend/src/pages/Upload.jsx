@@ -64,16 +64,16 @@ export default function Upload() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-12">
+      <div className="page-width py-12">
         <AnalysisLoader status={status} />
       </div>
     )
   }
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-10">
+    <div className="page-width flex flex-col gap-6 py-10">
       <div>
-        <h1 className="text-2xl font-bold text-ink">Upload your data</h1>
+        <h1 className="text-3xl font-bold text-ink sm:text-4xl">Upload your data</h1>
         <p className="mt-1 text-muted">Choose a CSV file to preview it, then run the analysis.</p>
       </div>
 
@@ -92,16 +92,19 @@ export default function Upload() {
         </Notice>
       )}
 
-      {!file && (
-        <div>
-          <Dropzone onFile={handleFile} onError={setFileError} />
-          <PrivacyNote />
-        </div>
-      )}
       <ErrorMessage message={fileError} />
       <ErrorMessage message={error} />
 
-      {!file && <SampleGallery onPick={runSample} />}
+      {!file && (
+        // Side by side on wide screens: your own file on the left, samples on the right.
+        <div className="grid gap-8 lg:grid-cols-2 xl:gap-12">
+          <div className="flex flex-col">
+            <Dropzone onFile={handleFile} onError={setFileError} />
+            <PrivacyNote />
+          </div>
+          <SampleGallery onPick={runSample} />
+        </div>
+      )}
 
       {file && (
         <section className="flex flex-col gap-4">

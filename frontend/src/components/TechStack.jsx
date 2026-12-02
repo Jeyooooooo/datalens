@@ -31,7 +31,7 @@ const GROUPS = [
     name: 'Hosting',
     tools: [
       { name: 'Vercel', role: 'Frontend hosting', logo: 'vercel' },
-      { name: 'Azure App Service', role: 'Backend hosting', monogram: 'Az' },
+      { name: 'Render', role: 'Backend hosting', monogram: 'Re' },
     ],
   },
 ]

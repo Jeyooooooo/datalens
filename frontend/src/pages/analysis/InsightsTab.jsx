@@ -3,7 +3,7 @@ import { baseName, downloadFile, insightsToCsv } from '../../utils/exportReport'
 
 export default function InsightsTab({ analysis }) {
   return (
-    <div className="max-w-3xl">
+    <div>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <p className="text-sm text-muted">
           Findings are generated automatically by simple rules. Correlations show that values

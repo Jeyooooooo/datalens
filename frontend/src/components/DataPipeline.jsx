@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { stagger } from '../utils/motion'
+import SectionHeading from './SectionHeading'
 
 /*
  * The general process DataLens runs on every uploaded CSV, shown as a pipeline:
@@ -194,12 +195,15 @@ function StageSheet({ stage, index }) {
         </span>
       </div>
 
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      {/* The boxes grow to fill each row, so four or five of them never leave a gap. */}
+      <ul className="mt-5 flex flex-wrap gap-3">
         {stage.operations.map((op, opIndex) => (
           <li
             key={op.name}
             style={stagger(opIndex + 1, 70)}
-            className="card-hover animate-fade-up rounded-md border border-line-soft bg-canvas/60 p-3"
+            className={`card-hover grow basis-full animate-fade-up rounded-md border border-line-soft bg-canvas/60 p-3 sm:basis-[40%] ${
+              stage.operations.length > 4 ? 'xl:basis-[30%]' : ''
+            }`}
           >
             <p className="font-medium text-ink">{op.name}</p>
             <p className="mt-0.5 text-sm text-muted">{op.detail}</p>
@@ -219,16 +223,12 @@ export default function DataPipeline() {
   const [active, setActive] = useState(0)
 
   return (
-    <section className="mt-20" aria-labelledby="pipeline-heading">
-      <p className="label-mono text-accent-dark">Under the hood</p>
-      <h2 id="pipeline-heading" className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        What happens to your data
-      </h2>
-      <p className="mt-3 max-w-2xl text-muted">
+    <section className="mt-16" aria-labelledby="pipeline-heading">
+      <SectionHeading id="pipeline-heading" title="What happens to your data">
         Every file goes through the same five-stage pipeline. Pick a stage to see the rules it runs.
-      </p>
+      </SectionHeading>
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[260px_1fr]">
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[260px_1fr] xl:grid-cols-[300px_1fr]">
         <StageRail active={active} onSelect={setActive} />
         <StageSheet key={active} stage={STAGES[active]} index={active} />
       </div>

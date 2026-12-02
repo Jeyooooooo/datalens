@@ -90,7 +90,7 @@ export default function ProcessSteps({ steps }) {
                 {String(index + 1).padStart(2, '0')}
                 {isDone && <span className="ml-2" aria-label="done">✓</span>}
               </span>
-              <h2 className="mt-2 font-semibold text-ink">{step.title}</h2>
+              <h3 className="mt-2 font-semibold text-ink">{step.title}</h3>
               <p className="mt-1 text-sm text-muted">{step.text}</p>
             </li>
           )

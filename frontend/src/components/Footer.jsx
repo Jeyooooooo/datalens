@@ -5,7 +5,7 @@ import { GITHUB_URL, SUMWHERE_URL } from '../data/links'
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-line bg-surface/60">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="page-width flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-lg font-semibold text-ink">DataLens</p>
           <p className="text-sm text-muted">Upload a CSV, get the story behind it.</p>
@@ -14,7 +14,7 @@ export default function Footer() {
           <Link to="/upload" className="text-ink-soft transition-colors hover:text-accent-dark">Upload</Link>
           <Link to="/about" className="text-ink-soft transition-colors hover:text-accent-dark">About</Link>
           <a href={SUMWHERE_URL} target="_blank" rel="noreferrer" className="text-ink-soft transition-colors hover:text-accent-dark">
-            Sumwhere: Excel &amp; SQL ↗
+            SumWhere: Excel &amp; SQL ↗
           </a>
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-ink-soft transition-colors hover:text-accent-dark">
             GitHub ↗

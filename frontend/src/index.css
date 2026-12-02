@@ -46,6 +46,7 @@
 
   /* A small, hard offset shadow gives cards some depth without blur */
   --shadow-card: 3px 3px 0 0 rgb(70 52 28 / 0.08);
+  --shadow-panel: 5px 5px 0 0 var(--color-ink);
   --shadow-card-lift: 5px 5px 0 0 rgb(184 77 39 / 0.18);
 
   /* Animations, used as classes: animate-fade-up, animate-fade-in, animate-pop, animate-grow.
@@ -78,14 +79,15 @@
 body {
   @apply text-ink antialiased;
   background-color: var(--color-canvas);
-  /* Paper: a fine grain (an inline SVG noise filter), two soft warm glows, and faint
-     ruled lines like a notebook. Pure CSS, no image files to load. */
+  /* Paper: a fine grain (an inline SVG noise filter), two soft warm glows, and a
+     faint square grid (shared with SumWhere). Pure CSS, no image files to load. */
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(55rem 28rem at 90% -10%, rgb(184 77 39 / 0.10), transparent 65%),
     radial-gradient(45rem 26rem at -10% 4%, rgb(94 120 84 / 0.10), transparent 65%),
-    linear-gradient(rgb(70 52 28 / 0.05) 1px, transparent 1px);
-  background-size: 160px 160px, auto, auto, 100% 32px;
+    linear-gradient(rgb(70 52 28 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(70 52 28 / 0.05) 1px, transparent 1px);
+  background-size: 160px 160px, auto, auto, 32px 32px, 32px 32px;
   background-attachment: fixed;
 }
 
@@ -103,9 +105,18 @@ h2 {
 }
 
 @layer components {
+  /* The width of every page, the header and the footer: change it here, once.
+     Wide (1500px) with slim side gutters, so big screens aren't left empty. */
+  .page-width {
+    @apply mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8;
+  }
   /* The standard paper panel used for cards, tables and forms. */
   .card {
     @apply rounded-lg border border-line bg-surface shadow-card;
+  }
+  /* A panel that should stand out: ink outline and a solid ink shadow. */
+  .panel {
+    @apply rounded-lg border border-ink bg-surface shadow-panel;
   }
   /* Small uppercase monospace label, e.g. section eyebrows and badges. */
   .label-mono {

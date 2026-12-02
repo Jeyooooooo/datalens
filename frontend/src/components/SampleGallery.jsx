@@ -7,8 +7,7 @@ export default function SampleGallery({ onPick }) {
   return (
     <section aria-labelledby="samples-heading">
       <div className="flex items-center gap-3">
-        <span className="h-px flex-1 bg-line" aria-hidden="true" />
-        <h2 id="samples-heading" className="label-mono text-muted">
+        <h2 id="samples-heading" className="label-mono font-mono! text-muted">
           No data handy? Try a sample
         </h2>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
