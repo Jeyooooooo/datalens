@@ -100,6 +100,50 @@ h2 {
   letter-spacing: -0.01em;
 }
 
+/* Scrollbars: a slim rounded bar that turns terracotta on hover. Chrome, Edge and Safari
+   use the ::-webkit-scrollbar rules; Firefox only supports the simpler scrollbar-color.
+   Only for devices with a mouse: phones keep
+   their own thin bars, which just show while scrolling. */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  :is(html, body)::-webkit-scrollbar {
+    width: 14px; /* the page's own bar is a bit wider, so it's easy to grab (Chrome reads it from body) */
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  :is(html, body)::-webkit-scrollbar-track {
+    background: var(--color-chip);
+    border-left: 1px solid var(--color-line);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-faint);
+    border-radius: 999px;
+    /* A see-through border leaves space around the bar. */
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  :is(html, body)::-webkit-scrollbar-thumb {
+    border-width: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-accent);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-accent-dark);
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-faint) transparent;
+  }
+}
+
 ::selection {
   background-color: var(--color-accent-light);
   color: var(--color-ink);
