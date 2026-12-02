@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { detectAnomalies } from '../../api/client'
+import CardColumns from '../../components/CardColumns'
 import ApiError from '../../components/ApiError'
 import Loader from '../../components/Loader'
 import Notice from '../../components/Notice'
@@ -46,11 +47,11 @@ export default function AnomaliesTab({ analysis }) {
       {result.anomalies.length === 0 ? (
         <Notice>No unusual rows were found.</Notice>
       ) : (
-        <ol className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2 lg:gap-x-4">
+        <CardColumns>
           {result.anomalies.map((anomaly) => (
             <AnomalyCard key={anomaly.row} anomaly={anomaly} />
           ))}
-        </ol>
+        </CardColumns>
       )}
       {result.anomaly_count > result.anomalies.length && (
         <p className="text-xs text-muted">
@@ -63,7 +64,7 @@ export default function AnomaliesTab({ analysis }) {
 
 function AnomalyCard({ anomaly }) {
   return (
-    <li className="card p-4">
+    <article className="card p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-semibold text-ink">Row {formatNumber(anomaly.row)}</h3>
         <ScoreBar score={anomaly.score} />
@@ -80,7 +81,7 @@ function AnomalyCard({ anomaly }) {
           ))}
         </dl>
       </details>
-    </li>
+    </article>
   )
 }
 

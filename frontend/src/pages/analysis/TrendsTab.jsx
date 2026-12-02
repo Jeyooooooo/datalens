@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { explore } from '../../api/client'
+import CardColumns from '../../components/CardColumns'
 import ChartCard from '../../components/charts/ChartCard'
 import LineChartView from '../../components/charts/LineChartView'
 import ApiError from '../../components/ApiError'
@@ -47,7 +48,7 @@ export default function TrendsTab({ analysis }) {
 
       <section>
         <h2 className="mb-3 font-semibold text-ink">Over time, by {dateColumn.name}</h2>
-        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        <CardColumns>
           <ChartCard
             title="Number of rows over time"
             table={{ rows: dateColumn.chart.data, xKey: 'label', yKey: 'value', xLabel: 'Period starting', yLabel: 'Rows', formatX: formatDate }}
@@ -64,7 +65,7 @@ export default function TrendsTab({ analysis }) {
               <LineChartView data={data} xLabel={dateColumn.name} yLabel={`Avg ${column}`} formatX={formatDate} formatXTick={formatDateShort} />
             </ChartCard>
           ))}
-        </div>
+        </CardColumns>
         {loading && <Loader message="Loading trend charts…" />}
         {error && <div className="mt-4"><ApiError error={error} /></div>}
       </section>
