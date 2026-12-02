@@ -43,9 +43,9 @@ export default function Header() {
     // Semi-transparent with a blur, so the graph-paper background shows through.
     <header className="sticky top-0 z-20 border-b border-ink bg-surface/75 backdrop-blur-md">
       <div className="page-width flex items-center justify-between gap-3 py-2.5">
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to="/" className="flex items-center gap-1.5 min-[22.5rem]:gap-2.5">
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
-          <span className="font-display text-xl font-semibold tracking-tight text-ink">DataLens</span>
+          <span className="font-display text-lg font-semibold min-[22.5rem]:text-xl tracking-tight text-ink">DataLens</span>
         </Link>
 
         {/* Segmented "pill" nav: the active page gets a raised white tab with an accent icon.
@@ -56,7 +56,7 @@ export default function Header() {
               key={to}
               to={to}
               className={({ isActive }) =>
-                `group flex flex-col items-center gap-0.5 rounded-md px-2 py-1 text-[11px] leading-4 font-medium transition-all sm:flex-row sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-sm ${
+                `group flex flex-col items-center gap-0.5 rounded-md px-1.5 py-1 text-[11px] min-[22.5rem]:px-2 leading-4 font-medium transition-all sm:flex-row sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-sm ${
                   isActive
                     ? 'bg-surface text-ink shadow-card ring-1 ring-line animate-pop'
                     : 'text-muted hover:bg-surface/60 hover:text-ink'

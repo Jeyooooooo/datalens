@@ -53,13 +53,13 @@ export default function InsightList({ insights, grouped = true, wide = false }) 
 
 function Items({ insights, wide = false }) {
   return (
-    <ul className={`grid gap-2 ${wide ? 'lg:grid-cols-2 lg:gap-x-4' : ''}`}>
+    <ul className={`grid grid-cols-1 gap-2 ${wide ? 'lg:grid-cols-2 lg:gap-x-4' : ''}`}>
       {insights.map((insight, index) => (
         <li key={index} className="card card-hover flex animate-fade-up items-start gap-3 p-3" style={stagger(index)}>
           <span className={`label-mono mt-0.5 w-16 shrink-0 rounded px-1.5 py-0.5 text-center ${IMPORTANCE_STYLES[insight.importance]}`}>
             {insight.importance}
           </span>
-          <p className="text-sm text-ink-soft">{insight.text}</p>
+          <p className="min-w-0 text-sm text-ink-soft">{insight.text}</p>
         </li>
       ))}
     </ul>

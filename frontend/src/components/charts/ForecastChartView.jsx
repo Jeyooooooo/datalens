@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts'
 import { formatDate, formatDateShort, formatNumber, formatTick } from '../../utils/format'
-import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, CURSOR_LINE, GRID, SURFACE, TICK, yAxisLabel } from './chartTheme'
+import { ACCENT, ANIMATE, ANIMATION_MS, CURSOR_LINE, GRID, SURFACE, TICK, xAxisLabel, yAxisLabel } from './chartTheme'
 
 /**
  * Combine history and forecast into one row per date. The forecast line starts
@@ -43,14 +43,15 @@ export default function ForecastChartView({ result, xLabel, yLabel, height = 300
             tickFormatter={formatDateShort}
             stroke={GRID}
             minTickGap={24}
-            label={{ value: xLabel, position: 'insideBottom', offset: -12, ...AXIS_LABEL }}
+            label={xAxisLabel(xLabel)}
           />
           <YAxis
             tick={TICK}
             tickFormatter={formatTick}
             stroke={GRID}
             width={56}
-            label={yAxisLabel(yLabel, height)}
+            interval={0} // always show every number: skipping some makes the scale look uneven
+            label={yAxisLabel(yLabel)}
           />
           <Tooltip cursor={{ stroke: CURSOR_LINE, strokeWidth: 1 }} content={<ForecastTooltip yLabel={yLabel} />} />
           <Area
@@ -110,7 +111,7 @@ function ForecastTooltip({ active, payload, label, yLabel }) {
   const row = payload[0].payload
   const isForecast = row.actual === undefined
   return (
-    <div className="card px-3 py-2 text-xs">
+    <div className="card w-max max-w-56 px-3 py-2 text-xs whitespace-normal">
       <p className="font-medium text-ink">{formatDate(label)}</p>
       {isForecast ? (
         <>

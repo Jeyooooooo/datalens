@@ -78,6 +78,7 @@
 
 body {
   @apply text-ink antialiased;
+  overflow-wrap: break-word; /* long column names wrap instead of running off a phone's screen */
   background-color: var(--color-canvas);
   /* Paper: a fine grain (an inline SVG noise filter), two soft warm glows, and a
      faint square grid (shared with SumWhere). Pure CSS, no image files to load. */

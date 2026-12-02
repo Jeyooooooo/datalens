@@ -13,7 +13,7 @@ const limitations = [
 export default function About() {
   return (
     // Two columns on wide screens: the text on the left, the tech stack on the right.
-    <div className="page-width grid items-start gap-x-16 gap-y-8 py-10 lg:grid-cols-[1fr_1.3fr]">
+    <div className="page-width grid grid-cols-1 items-start gap-x-16 gap-y-8 py-10 lg:grid-cols-[1fr_1.3fr]">
       <div className="flex flex-col gap-8">
         <section>
           <h1 className="text-3xl font-bold text-ink sm:text-4xl">About DataLens</h1>

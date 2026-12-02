@@ -13,7 +13,7 @@ export default function SampleGallery({ onPick }) {
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
       </div>
 
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {SAMPLES.map((sample, index) => (
           <li key={sample.id} className="animate-fade-up" style={stagger(index, 70)}>
             <button

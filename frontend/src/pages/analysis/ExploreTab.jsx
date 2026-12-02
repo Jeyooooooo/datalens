@@ -139,7 +139,7 @@ export default function ExploreTab({ analysis }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <form onSubmit={buildChart} className="grid gap-4 card p-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
+      <form onSubmit={buildChart} className="card grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
         <Dropdown label="Chart type" value={settings.chart} options={CHART_TYPES} onChange={update('chart')} />
         <Dropdown label="X axis" value={settings.x} options={xOptions} onChange={update('x')} />
         <Dropdown

@@ -7,7 +7,7 @@ export default function ChartTooltip({ active, payload, label, xLabel, yLabel, f
   // Scatter charts have no category label, so read X from the point itself.
   const xValue = label ?? point.x
   return (
-    <div className="card px-3 py-2 text-xs">
+    <div className="card w-max max-w-56 px-3 py-2 text-xs whitespace-normal">
       <p className="font-medium text-ink">
         {xLabel ? `${xLabel}: ` : ''}
         {formatX(xValue)}

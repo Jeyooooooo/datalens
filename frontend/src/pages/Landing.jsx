@@ -32,7 +32,7 @@ export default function Landing() {
 
   return (
     <div className="page-width py-10 lg:py-14">
-      <section className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] xl:gap-20">
+      <section className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr] xl:gap-20">
         <div>
           <h1 className="animate-fade-up text-5xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-8xl">
             Understand your data{' '}

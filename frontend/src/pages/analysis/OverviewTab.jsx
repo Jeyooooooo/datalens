@@ -30,7 +30,7 @@ export default function OverviewTab({ analysis, openTab }) {
         />
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div>
           <h2 className="mb-3 font-semibold text-ink">Column types</h2>
           <div className="mb-3 flex flex-wrap gap-2 text-sm text-ink-soft">

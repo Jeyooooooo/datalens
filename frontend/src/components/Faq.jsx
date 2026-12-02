@@ -33,36 +33,50 @@ const faqs = [
   },
 ]
 
+// Two separate columns (not one grid with shared rows), so opening a question only
+// moves the questions below it on its own side. On phones they stack into one list.
+const half = Math.ceil(faqs.length / 2)
+const COLUMNS = [faqs.slice(0, half), faqs.slice(half)]
+
 /** Frequently asked questions, as an accordion built on native <details> elements. */
 export default function Faq() {
   return (
     <section className="mt-16" aria-labelledby="faq-heading">
       <SectionHeading id="faq-heading" title="Frequently asked questions" />
 
-      {/* items-start: opening one question doesn't stretch the one beside it. */}
       <div className="mt-6 grid items-start gap-3 lg:grid-cols-2 lg:gap-x-6">
-        {faqs.map(({ question, answer }) => (
-          <details key={question} className="card group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-ink transition-colors hover:text-accent-dark [&::-webkit-details-marker]:hidden">
-              {question}
-              {/* A plus that rotates into an "x" when the answer is open. */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                className="h-5 w-5 shrink-0 text-accent transition-transform duration-200 group-open:rotate-45"
-              >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </summary>
-            {/* group-open: the answer slides in each time it's opened */}
-            <p className="max-w-3xl px-5 pb-5 text-ink-soft group-open:animate-fade-up">{answer}</p>
-          </details>
+        {COLUMNS.map((column) => (
+          <div key={column[0].question} className="flex flex-col gap-3">
+            {column.map((item) => (
+              <Question key={item.question} {...item} />
+            ))}
+          </div>
         ))}
       </div>
     </section>
+  )
+}
+
+function Question({ question, answer }) {
+  return (
+    <details className="card group">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-ink transition-colors hover:text-accent-dark [&::-webkit-details-marker]:hidden">
+        {question}
+        {/* A plus that rotates into an "x" when the answer is open. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          className="h-5 w-5 shrink-0 text-accent transition-transform duration-200 group-open:rotate-45"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </summary>
+      {/* group-open: the answer slides in each time it's opened */}
+      <p className="max-w-3xl px-5 pb-5 text-ink-soft group-open:animate-fade-up">{answer}</p>
+    </details>
   )
 }

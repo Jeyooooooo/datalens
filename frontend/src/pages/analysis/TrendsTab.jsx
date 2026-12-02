@@ -47,7 +47,7 @@ export default function TrendsTab({ analysis }) {
 
       <section>
         <h2 className="mb-3 font-semibold text-ink">Over time, by {dateColumn.name}</h2>
-        <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
           <ChartCard
             title="Number of rows over time"
             table={{ rows: dateColumn.chart.data, xKey: 'label', yKey: 'value', xLabel: 'Period starting', yLabel: 'Rows', formatX: formatDate }}

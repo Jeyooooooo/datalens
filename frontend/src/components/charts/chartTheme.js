@@ -1,3 +1,5 @@
+import { createElement } from 'react'
+
 // Shared chart styling, so every chart looks like part of one system.
 
 // Recharts needs real color values, so these mirror the tokens in index.css.
@@ -23,19 +25,46 @@ export const ANIMATE = !window.matchMedia('(prefers-reduced-motion: reduce)').ma
 export const TICK = { fill: AXIS_TEXT, fontSize: 11, fontFamily: MONO } // numbers in monospace
 export const AXIS_LABEL = { fill: AXIS_TEXT, fontSize: 12, fontWeight: 500 }
 
-/**
- * The label along the y-axis: rotated, centered on the axis, and shortened when the
- * chart isn't tall enough for it (the chart's title has the full name).
- * height: the chart's height in pixels; other values (e.g. "100%") skip the shortening.
- */
-export function yAxisLabel(text, height) {
-  const room = typeof height === 'number' ? Math.floor((height - 60) / 6.5) : Infinity // ~6.5px per letter
+const LETTER_WIDTH = 6.5 // pixels, roughly, at this font size
+
+/** Shorten text to fit a number of pixels (the chart's title has the full name). */
+function fit(text, pixels) {
   const value = String(text ?? '')
+  const letters = Math.max(Math.floor(pixels / LETTER_WIDTH), 2)
+  return value.length > letters ? `${value.slice(0, letters - 1)}…` : value
+}
+
+/**
+ * Axis names for Recharts' `label` prop. Recharts passes the axis's position and size
+ * (viewBox), so a long column name is shortened to the space there is, at any screen size.
+ */
+export function xAxisLabel(text) {
   return {
-    value: value.length > room ? `${value.slice(0, Math.max(room - 1, 1))}…` : value,
-    angle: -90,
-    position: 'insideLeft',
-    ...AXIS_LABEL,
-    style: { textAnchor: 'middle' },
+    content: ({ viewBox: { x, y, width, height } }) =>
+      createElement(
+        'text',
+        { x: x + width / 2, y: y + height + 20, textAnchor: 'middle', ...AXIS_LABEL },
+        fit(text, width),
+      ),
+  }
+}
+
+export function yAxisLabel(text) {
+  return {
+    content: ({ viewBox: { x, y, height } }) => {
+      const center = [x + 10, y + height / 2]
+      return createElement(
+        'text',
+        {
+          x: center[0],
+          y: center[1],
+          transform: `rotate(-90 ${center.join(' ')})`,
+          textAnchor: 'middle',
+          dominantBaseline: 'central',
+          ...AXIS_LABEL,
+        },
+        fit(text, height),
+      )
+    },
   }
 }

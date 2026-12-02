@@ -1,7 +1,7 @@
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { allIntegers, formatTick } from '../../utils/format'
 import ChartTooltip from './ChartTooltip'
-import { ACCENT, ANIMATE, ANIMATION_MS, AXIS_LABEL, CURSOR_LINE, GRID, SURFACE, TICK, yAxisLabel } from './chartTheme'
+import { ACCENT, ANIMATE, ANIMATION_MS, CURSOR_LINE, GRID, SURFACE, TICK, xAxisLabel, yAxisLabel } from './chartTheme'
 
 /**
  * A single-series line chart with a hover crosshair and tooltip.
@@ -40,7 +40,7 @@ export default function LineChartView({
           tickFormatter={formatXTick}
           stroke={GRID}
           minTickGap={24}
-          label={{ value: xLabel, position: 'insideBottom', offset: -12, ...AXIS_LABEL }}
+          label={xAxisLabel(xLabel)}
         />
         <YAxis
           allowDecimals={!allIntegers(data, yKey)}
@@ -48,7 +48,8 @@ export default function LineChartView({
           tickFormatter={formatTick}
           stroke={GRID}
           width={56}
-          label={yAxisLabel(yLabel, height)}
+          interval={0} // always show every number: skipping some makes the scale look uneven
+          label={yAxisLabel(yLabel)}
         />
         <Tooltip
           cursor={{ stroke: CURSOR_LINE, strokeWidth: 1 }}

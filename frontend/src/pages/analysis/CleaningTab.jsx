@@ -50,7 +50,7 @@ export default function CleaningTab({ analysis }) {
                 <p className="font-medium text-ink">{item.issue}</p>
                 <p className="mt-1 text-sm text-muted">{item.suggestion}</p>
                 <div className="mt-3 flex items-start gap-2">
-                  <pre className="min-w-0 flex-1 overflow-x-auto rounded-lg bg-ink px-3 py-2 text-xs text-white/90">
+                  <pre className="min-w-0 flex-1 overflow-x-auto wrap-anywhere whitespace-pre-wrap sm:whitespace-pre rounded-lg bg-ink px-3 py-2 text-xs text-white/90">
                     <code>{item.code}</code>
                   </pre>
                   <CopyButton text={item.code} />

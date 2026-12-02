@@ -228,7 +228,7 @@ export default function DataPipeline() {
         Every file goes through the same five-stage pipeline. Pick a stage to see the rules it runs.
       </SectionHeading>
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[260px_1fr] xl:grid-cols-[300px_1fr]">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[260px_1fr] xl:grid-cols-[300px_1fr]">
         <StageRail active={active} onSelect={setActive} />
         <StageSheet key={active} stage={STAGES[active]} index={active} />
       </div>

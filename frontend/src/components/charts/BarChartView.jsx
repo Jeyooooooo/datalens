@@ -5,13 +5,13 @@ import {
   ACCENT,
   ANIMATE,
   ANIMATION_MS,
-  AXIS_LABEL,
   BAR_RADIUS_RIGHT,
   BAR_RADIUS_UP,
   CURSOR_FILL,
   GRID,
   MAX_BAR_SIZE,
   TICK,
+  xAxisLabel,
   yAxisLabel,
 } from './chartTheme'
 
@@ -61,17 +61,17 @@ export default function BarChartView({
             tick={TICK}
             tickFormatter={formatTick}
             stroke={GRID}
-            label={{ value: yLabel, position: 'insideBottom', offset: -12, ...AXIS_LABEL }}
+            label={xAxisLabel(yLabel)}
           />
           <YAxis
             type="category"
             dataKey={xKey}
-            width={110}
+            width={122} // 14 letters of category name, plus the rotated axis name
             tick={TICK}
             tickFormatter={(value) => truncate(formatX(value))}
             stroke={GRID}
             interval={0}
-            label={yAxisLabel(xLabel, chartHeight)}
+            label={yAxisLabel(xLabel)}
           />
           {tooltip}
           <Bar dataKey={yKey} fill={ACCENT} radius={BAR_RADIUS_RIGHT} maxBarSize={MAX_BAR_SIZE} animationDuration={ANIMATION_MS} isAnimationActive={animate} />
@@ -82,7 +82,7 @@ export default function BarChartView({
 
   return (
     <ResponsiveContainer width="100%" height={chartHeight}>
-      <BarChart data={data} margin={{ top: 4, right: 20, bottom: 24, left: 8 }} barCategoryGap={2}>
+      <BarChart data={data} margin={{ top: 8, right: 20, bottom: 24, left: 8 }} barCategoryGap={2}>
         <CartesianGrid vertical={false} stroke={GRID} />
         <XAxis
           dataKey={xKey}
@@ -92,7 +92,7 @@ export default function BarChartView({
           // Skip labels that would overlap (e.g. histograms with many bins).
           interval="preserveStartEnd"
           minTickGap={12}
-          label={{ value: xLabel, position: 'insideBottom', offset: -12, ...AXIS_LABEL }}
+          label={xAxisLabel(xLabel)}
         />
         <YAxis
           allowDecimals={!wholeNumbers}
@@ -100,7 +100,8 @@ export default function BarChartView({
           tickFormatter={formatTick}
           stroke={GRID}
           width={56}
-          label={yAxisLabel(yLabel, chartHeight)}
+          interval={0} // always show every number: skipping some makes the scale look uneven
+          label={yAxisLabel(yLabel)}
         />
         {tooltip}
         <Bar dataKey={yKey} fill={ACCENT} radius={BAR_RADIUS_UP} maxBarSize={MAX_BAR_SIZE * 2} animationDuration={ANIMATION_MS} isAnimationActive={animate} />

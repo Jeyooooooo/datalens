@@ -9,7 +9,7 @@ import { formatNumber } from '../../utils/format'
  */
 export default function ChartCard({ title, subtitle, table, children }) {
   return (
-    <figure className="card p-4">
+    <figure className="card p-3 sm:p-4">
       <figcaption className="mb-3">
         <h3 className="text-sm font-semibold text-ink">{title}</h3>
         {subtitle && <p className="text-xs text-muted">{subtitle}</p>}

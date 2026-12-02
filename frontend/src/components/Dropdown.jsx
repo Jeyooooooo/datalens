@@ -149,7 +149,7 @@ export default function Dropdown({ label, value, options, onChange, disabled = f
                 <span className={`w-4 shrink-0 text-accent-dark ${isSelected ? '' : 'invisible'}`} aria-hidden="true">
                   ✓
                 </span>
-                <span className={`min-w-0 flex-1 truncate ${isSelected ? 'font-semibold' : ''}`}>{option.label}</span>
+                <span className={`min-w-0 flex-1 wrap-anywhere ${isSelected ? 'font-semibold' : ''}`}>{option.label}</span>
                 {option.hint && <span className="label-mono shrink-0 text-faint">{option.hint}</span>}
               </li>
             )

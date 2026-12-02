@@ -97,7 +97,7 @@ export default function Upload() {
 
       {!file && (
         // Side by side on wide screens: your own file on the left, samples on the right.
-        <div className="grid gap-8 lg:grid-cols-2 xl:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 xl:gap-12">
           <div className="flex flex-col">
             <Dropzone onFile={handleFile} onError={setFileError} />
             <PrivacyNote />

@@ -41,7 +41,7 @@ export default function Analysis() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm text-muted">Analysis of</p>
-          <h1 className="break-all text-3xl font-bold text-ink sm:text-4xl">{analysis.filename}</h1>
+          <h1 className="break-all text-2xl font-bold text-ink sm:text-4xl">{analysis.filename}</h1>
         </div>
         {/* On phones the buttons share the row equally, or stack if they don't fit. */}
         <div className="flex shrink-0 flex-wrap gap-2">
